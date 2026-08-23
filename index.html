@@ -1545,7 +1545,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 8px 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             box-shadow: var(--shadow);
         }
         .rencana-bulan-nav span {
@@ -1571,6 +1571,78 @@
             transition: .2s;
         }
         .btn-bulan-nav:hover { border-color: var(--primary); color: var(--primary); }
+        .rencana-periode-nav {
+            display: flex;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 12px;
+            gap: 4px;
+            box-shadow: var(--shadow);
+        }
+        .btn-periode-pill {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 6px;
+            border: none;
+            background: transparent;
+            color: var(--text2);
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .btn-periode-pill:hover {
+            color: var(--text);
+            background: rgba(0, 0, 0, 0.04);
+        }
+        body.dark .btn-periode-pill:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .btn-periode-pill.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
+        }
+        .periode-badge {
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+        }
+        .periode-badge.p1 {
+            background: rgba(37, 99, 235, 0.12);
+            color: #2563EB;
+            border: 1px solid rgba(37, 99, 235, 0.25);
+        }
+        .periode-badge.p2 {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        body.dark .periode-badge.p1 {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93C5FD;
+            border-color: rgba(59, 130, 246, 0.35);
+        }
+        body.dark .periode-badge.p2 {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6EE7B7;
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        .rencana-form-grid-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
 
         /* PREMIUM SVG ICON UTILITIES */
         .svg-icon {
@@ -1881,10 +1953,10 @@
             <div class="rencana-summary-combined">
                 <div class="summary-sisa-section">
                     <div class="summary-header">
-                        <span class="summary-label">
-                            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:6px;"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg> SISA SALDO RENCANA
+                        <span class="summary-label" id="rencanaSummaryTitle">
+                            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:6px;"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg> SISA SALDO PERIODE 1
                         </span>
-                        <span class="summary-sub">Pemasukan - Pengeluaran</span>
+                        <span class="summary-sub" id="rencanaSummarySub">Tgl 1 - 20</span>
                     </div>
                     <div class="summary-sisa-nominal">
                         Rp <span id="rencanaSisa">0</span>
@@ -1899,7 +1971,7 @@
                             <span class="flow-badge green">
                                 <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="17" y1="7" x2="7" y2="17"></line><polyline points="17 17 7 17 7 7"></polyline></svg>
                             </span>
-                            <span class="flow-label">Pemasukan</span>
+                            <span class="flow-label" id="rencanaLabelPemasukan">Pemasukan P1</span>
                         </div>
                         <div class="flow-value">Rp <span id="rencanaPemasukan">0</span></div>
                         <div class="flow-sub" id="rencanaSubPemasukan">Gaji tgl 20</div>
@@ -1910,7 +1982,7 @@
                             <span class="flow-badge red">
                                 <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                             </span>
-                            <span class="flow-label">Pengeluaran</span>
+                            <span class="flow-label" id="rencanaLabelPengeluaran">Pengeluaran P1</span>
                         </div>
                         <div class="flow-value">Rp <span id="rencanaPengeluaran">0</span></div>
                         <div class="flow-sub" id="rencanaSubPengeluaran">0 item</div>
@@ -1928,14 +2000,32 @@
                 </button>
             </div>
 
+            <div class="rencana-periode-nav">
+                <button class="btn-periode-pill active" id="btnPeriode1" onclick="switchPeriodeRencana(1)">
+                    <svg class="svg-icon svg-icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Periode 1 (1-20)
+                </button>
+                <button class="btn-periode-pill" id="btnPeriode2" onclick="switchPeriodeRencana(2)">
+                    <svg class="svg-icon svg-icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Periode 2 (21-Akhir)
+                </button>
+                <button class="btn-periode-pill" id="btnPeriodeAll" onclick="switchPeriodeRencana('all')">
+                    <svg class="svg-icon svg-icon-xs" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Semua (1 Bln)
+                </button>
+            </div>
+
             <div class="rencana-section">
                 <h5><svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--primary);margin-right:4px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg> Catat Baru</h5>
                 <div class="rencana-form-card">
-                    <select id="rencanaTipe" class="rencana-tipe" onchange="ubahLabelRencana()">
-                        <option value="pengeluaran">Pengeluaran</option>
-                        <option value="pemasukan">Pemasukan</option>
-                    </select>
-                    <div class="rencana-add-row">
+                    <div class="rencana-form-grid-select">
+                        <select id="rencanaTipe" class="rencana-tipe" onchange="ubahLabelRencana()">
+                            <option value="pengeluaran">Pengeluaran</option>
+                            <option value="pemasukan">Pemasukan</option>
+                        </select>
+                        <select id="rencanaPeriodeInput" class="rencana-tipe">
+                            <option value="1">Periode 1 (Tgl 1-20)</option>
+                            <option value="2">Periode 2 (Tgl 21-Akhir)</option>
+                        </select>
+                    </div>
+                    <div class="rencana-add-row" style="margin-top:0;">
                         <input type="text" id="rencanaNama" placeholder="Nama pengeluaran" maxlength="40">
                         <input type="number" id="rencanaNominal" min="0" placeholder="Rp" inputmode="numeric">
                     </div>
@@ -3704,19 +3794,37 @@
             }
         }
 
-        // ==================== RENCANA (PENGELUARAN & PEMASUKAN PER BULAN) ====================
-        // Format: { "2026-08": [{nama, nominal, tipe}, ...] }
+        // ==================== RENCANA (PENGELUARAN & PEMASUKAN PER BULAN & PERIODE) ====================
+        // Format: { "2026-08": [{nama, nominal, tipe, periode}, ...] }
         let dataRencana = JSON.parse(localStorage.getItem('gajiSicepatRencana') || '{}');
-        // Migrasi data lama (format array polos) ke per-bulan
+        // Migrasi data lama (format array polos) ke per-bulan & default periode 1
         if (Array.isArray(dataRencana)) {
             const lama = dataRencana.map(item => ({
                 ...item,
-                tipe: item.tipe || 'pengeluaran'
+                tipe: item.tipe || 'pengeluaran',
+                periode: item.periode || 1
             }));
             dataRencana = { [getBulanTahun()]: lama };
             localStorage.setItem('gajiSicepatRencana', JSON.stringify(dataRencana));
+        } else {
+            let needsUpdate = false;
+            Object.keys(dataRencana).forEach(bln => {
+                if (Array.isArray(dataRencana[bln])) {
+                    dataRencana[bln].forEach(item => {
+                        if (!item.periode) {
+                            item.periode = 1;
+                            needsUpdate = true;
+                        }
+                    });
+                }
+            });
+            if (needsUpdate) {
+                localStorage.setItem('gajiSicepatRencana', JSON.stringify(dataRencana));
+            }
         }
+
         let bulanRencana = getBulanTahun();
+        let periodeRencana = (new Date().getDate() <= 20) ? 1 : 2;
 
         function getRencanaBulan() {
             return dataRencana[bulanRencana] || [];
@@ -3726,28 +3834,53 @@
             localStorage.setItem('gajiSicepatRencana', JSON.stringify(dataRencana));
         }
 
-        function getPemasukanAuto(bulan) {
+        function switchPeriodeRencana(p) {
+            periodeRencana = p;
+            const btnP1 = document.getElementById('btnPeriode1');
+            const btnP2 = document.getElementById('btnPeriode2');
+            const btnAll = document.getElementById('btnPeriodeAll');
+            if (btnP1) btnP1.classList.toggle('active', p === 1);
+            if (btnP2) btnP2.classList.toggle('active', p === 2);
+            if (btnAll) btnAll.classList.toggle('active', p === 'all');
+
+            const pInput = document.getElementById('rencanaPeriodeInput');
+            if (pInput && (p === 1 || p === 2)) {
+                pInput.value = p;
+            }
+            renderRencana();
+        }
+
+        function getPemasukanAuto(bulan, periode) {
             const dataBulan = dataBulanan[bulan];
-            const sekarang = new Date();
-            const tgl = sekarang.getDate();
             const isBulanIni = bulan === getBulanTahun();
 
-            // Bulan lain (riwayat): gaji yang diterima tgl 5
-            if (!isBulanIni) {
-                return dataBulan ? (dataBulan.dibayarTanggal5 || 0) : 0;
+            let gajiP1 = 0;
+            let gajiP2 = 0;
+
+            if (isBulanIni) {
+                if (dataBulan && dataBulan.dibayarPeriode1 !== undefined) {
+                    gajiP1 = dataBulan.dibayarPeriode1 || 0;
+                } else {
+                    const el = document.getElementById('gaji1');
+                    gajiP1 = el ? (parseInt(el.textContent.replace(/\D/g, '')) || 0) : 0;
+                }
+
+                if (dataBulan && dataBulan.dibayarTanggal5 !== undefined) {
+                    gajiP2 = dataBulan.dibayarTanggal5 || 0;
+                } else {
+                    const el = document.getElementById('terimaTgl5');
+                    gajiP2 = el ? (parseInt(el.textContent.replace(/\D/g, '')) || 0) : 0;
+                }
+            } else {
+                if (dataBulan) {
+                    gajiP1 = dataBulan.dibayarPeriode1 !== undefined ? dataBulan.dibayarPeriode1 : ((dataBulan.resi1 || 0) * tarif * 0.5);
+                    gajiP2 = dataBulan.dibayarTanggal5 !== undefined ? dataBulan.dibayarTanggal5 : ((dataBulan.resi2 || 0) * tarif + ((dataBulan.resi1 || 0) * tarif * 0.5));
+                }
             }
 
-            // Bulan berjalan: tgl 1-20 → gaji terima tgl 20 (50% periode 1); tgl 21-akhir → gaji terima tgl 5
-            if (tgl >= 1 && tgl <= 20) {
-                if (dataBulan) return dataBulan.dibayarPeriode1 || 0;
-                const el = document.getElementById('gaji1');
-                if (el) return parseInt(el.textContent.replace(/\D/g, '')) || 0;
-                return 0;
-            }
-            if (dataBulan) return dataBulan.dibayarTanggal5 || 0;
-            const el = document.getElementById('terimaTgl5');
-            if (el) return parseInt(el.textContent.replace(/\D/g, '')) || 0;
-            return 0;
+            if (periode === 1) return gajiP1;
+            if (periode === 2) return gajiP2;
+            return gajiP1 + gajiP2;
         }
 
         function switchListRencana(list) {
@@ -3766,10 +3899,17 @@
         }
 
         function renderRencana() {
-            const items = getRencanaBulan();
-            const pemasukanAuto = getPemasukanAuto(bulanRencana);
-            const itemsMasuk = items.filter(item => item.tipe === 'pemasukan');
-            const itemsKeluar = items.filter(item => item.tipe !== 'pemasukan');
+            const allItems = getRencanaBulan();
+            const pemasukanAuto = getPemasukanAuto(bulanRencana, periodeRencana);
+            
+            // Filter items sesuai periode yang dipilih
+            let filteredItems = allItems;
+            if (periodeRencana === 1 || periodeRencana === 2) {
+                filteredItems = allItems.filter(item => (item.periode || 1) === periodeRencana);
+            }
+
+            const itemsMasuk = filteredItems.filter(item => item.tipe === 'pemasukan');
+            const itemsKeluar = filteredItems.filter(item => item.tipe !== 'pemasukan');
             const totalMasukManual = itemsMasuk.reduce((sum, item) => sum + (parseInt(item.nominal) || 0), 0);
             const totalPengeluaran = itemsKeluar.reduce((sum, item) => sum + (parseInt(item.nominal) || 0), 0);
             const totalPemasukan = pemasukanAuto + totalMasukManual;
@@ -3779,29 +3919,67 @@
             if (labelBulan) {
                 labelBulan.textContent = new Date(bulanRencana + '-01').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
             }
-            document.getElementById('rencanaPemasukan').textContent = totalPemasukan.toLocaleString('id-ID');
-            document.getElementById('rencanaPengeluaran').textContent = totalPengeluaran.toLocaleString('id-ID');
-            document.getElementById('rencanaSubPengeluaran').textContent = itemsKeluar.length + ' item';
-            document.getElementById('rencanaSisa').textContent = sisa.toLocaleString('id-ID');
 
+            // Update UI Labels & Card Titles
+            const titleEl = document.getElementById('rencanaSummaryTitle');
+            const subTitleEl = document.getElementById('rencanaSummarySub');
+            const labelMasukEl = document.getElementById('rencanaLabelPemasukan');
+            const labelKeluarEl = document.getElementById('rencanaLabelPengeluaran');
             const subMasuk = document.getElementById('rencanaSubPemasukan');
-            if (subMasuk) {
-                const tgl = new Date().getDate();
-                if (bulanRencana === getBulanTahun()) {
-                    subMasuk.textContent = (tgl >= 1 && tgl <= 20) ? 'Gaji terima tgl 20' : 'Gaji terima tgl 5';
-                } else {
-                    subMasuk.textContent = 'Gaji terima tgl 5';
-                }
+
+            if (periodeRencana === 1) {
+                if (titleEl) titleEl.innerHTML = '<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:6px;"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg> SISA SALDO PERIODE 1';
+                if (subTitleEl) subTitleEl.textContent = 'Tgl 1 - 20 (Gaji Tgl 20)';
+                if (labelMasukEl) labelMasukEl.textContent = 'Pemasukan P1';
+                if (labelKeluarEl) labelKeluarEl.textContent = 'Pengeluaran P1';
+                if (subMasuk) subMasuk.textContent = 'Gaji cair tgl 20';
+            } else if (periodeRencana === 2) {
+                if (titleEl) titleEl.innerHTML = '<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:6px;"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg> SISA SALDO PERIODE 2';
+                if (subTitleEl) subTitleEl.textContent = 'Tgl 21 - Akhir (Gaji Tgl 5)';
+                if (labelMasukEl) labelMasukEl.textContent = 'Pemasukan P2';
+                if (labelKeluarEl) labelKeluarEl.textContent = 'Pengeluaran P2';
+                if (subMasuk) subMasuk.textContent = 'Gaji cair tgl 5';
+            } else {
+                if (titleEl) titleEl.innerHTML = '<svg class="svg-icon svg-icon-md" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:6px;"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg> TOTAL SISA SALDO BULAN';
+                if (subTitleEl) subTitleEl.textContent = 'Gabungan Periode 1 & 2';
+                if (labelMasukEl) labelMasukEl.textContent = 'Total Pemasukan';
+                if (labelKeluarEl) labelKeluarEl.textContent = 'Total Pengeluaran';
+                if (subMasuk) subMasuk.textContent = 'Gaji P1 + P2';
             }
 
+            document.getElementById('rencanaPemasukan').textContent = totalPemasukan.toLocaleString('id-ID');
+            document.getElementById('rencanaPengeluaran').textContent = totalPengeluaran.toLocaleString('id-ID');
+            document.getElementById('rencanaSubPengeluaran').textContent = itemsKeluar.length + ' item' + (periodeRencana === 'all' ? ' total' : ` (P${periodeRencana})`);
+            document.getElementById('rencanaSisa').textContent = sisa.toLocaleString('id-ID');
+
+            // Set button active states & sync input
+            const btnP1 = document.getElementById('btnPeriode1');
+            const btnP2 = document.getElementById('btnPeriode2');
+            const btnAll = document.getElementById('btnPeriodeAll');
+            if (btnP1) btnP1.classList.toggle('active', periodeRencana === 1);
+            if (btnP2) btnP2.classList.toggle('active', periodeRencana === 2);
+            if (btnAll) btnAll.classList.toggle('active', periodeRencana === 'all');
+            const pInput = document.getElementById('rencanaPeriodeInput');
+            if (pInput && (periodeRencana === 1 || periodeRencana === 2)) {
+                pInput.value = periodeRencana;
+            }
+
+            // Render Daftar Pemasukan
             const listMasuk = document.getElementById('listRencanaMasuk');
             if (itemsMasuk.length === 0) {
-                listMasuk.innerHTML = '<div class="rencana-empty">Belum ada pemasukan tambahan</div>';
+                listMasuk.innerHTML = `<div class="rencana-empty">Belum ada pemasukan tambahan ${periodeRencana === 'all' ? 'di bulan ini' : 'di Periode ' + periodeRencana}</div>`;
             } else {
-                listMasuk.innerHTML = itemsMasuk.map((item, idx) => `
+                listMasuk.innerHTML = itemsMasuk.map((item, idx) => {
+                    const originalIdx = allItems.indexOf(item);
+                    const itemPeriode = item.periode || 1;
+                    const badgeHtml = `<span class="periode-badge p${itemPeriode}">P${itemPeriode} (${itemPeriode === 1 ? '1-20' : '21-Akhir'})</span>`;
+                    return `
                     <div class="bulan-accordion${idx >= 5 ? ' rencana-sembunyi' : ''}">
                         <div class="bulan-accordion-header" onclick="toggleBulanLog(this)">
-                            <span class="bulan-nama">${escapeHtml(item.nama)}</span>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                ${badgeHtml}
+                                <span class="bulan-nama">${escapeHtml(item.nama)}</span>
+                            </div>
                             <span style="display:flex;align-items:center;gap:8px;">
                                 <span class="bulan-total" style="color:#10B981;">Rp ${(parseInt(item.nominal) || 0).toLocaleString('id-ID')}</span>
                                 <span class="bulan-arrow">▼</span>
@@ -3809,22 +3987,31 @@
                         </div>
                         <div class="bulan-accordion-body">
                             <div style="display:flex;gap:8px;">
-                                <button class="btn-mini edit" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="editRencana(${items.indexOf(item)})"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit</button>
-                                <button class="btn-mini hapus" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="hapusRencana(${items.indexOf(item)})"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Hapus</button>
+                                <button class="btn-mini edit" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="editRencana(${originalIdx})"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit</button>
+                                <button class="btn-mini hapus" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="hapusRencana(${originalIdx})"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Hapus</button>
                             </div>
                         </div>
-                    </div>`).join('')
-                    + (itemsMasuk.length > 5 ? `<button class="btn-load-more" onclick="expandRencanaList(this)">⬇ Tampilkan ${itemsMasuk.length - 5} lagi</button>` : '');
+                    </div>`;
+                }).join('')
+                + (itemsMasuk.length > 5 ? `<button class="btn-load-more" onclick="expandRencanaList(this)">⬇ Tampilkan ${itemsMasuk.length - 5} lagi</button>` : '');
             }
 
+            // Render Daftar Pengeluaran
             const list = document.getElementById('listRencana');
             if (itemsKeluar.length === 0) {
-                list.innerHTML = '<div class="rencana-empty">Belum ada pengeluaran</div>';
+                list.innerHTML = `<div class="rencana-empty">Belum ada pengeluaran ${periodeRencana === 'all' ? 'di bulan ini' : 'di Periode ' + periodeRencana}</div>`;
             } else {
-                list.innerHTML = itemsKeluar.map((item, idx) => `
+                list.innerHTML = itemsKeluar.map((item, idx) => {
+                    const originalIdx = allItems.indexOf(item);
+                    const itemPeriode = item.periode || 1;
+                    const badgeHtml = `<span class="periode-badge p${itemPeriode}">P${itemPeriode} (${itemPeriode === 1 ? '1-20' : '21-Akhir'})</span>`;
+                    return `
                     <div class="bulan-accordion${idx >= 5 ? ' rencana-sembunyi' : ''}">
                         <div class="bulan-accordion-header" onclick="toggleBulanLog(this)">
-                            <span class="bulan-nama">${escapeHtml(item.nama)}</span>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                ${badgeHtml}
+                                <span class="bulan-nama">${escapeHtml(item.nama)}</span>
+                            </div>
                             <span style="display:flex;align-items:center;gap:8px;">
                                 <span class="bulan-total" style="color:#EF4444;">Rp ${(parseInt(item.nominal) || 0).toLocaleString('id-ID')}</span>
                                 <span class="bulan-arrow">▼</span>
@@ -3832,12 +4019,13 @@
                         </div>
                         <div class="bulan-accordion-body">
                             <div style="display:flex;gap:8px;">
-                                <button class="btn-mini edit" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="editRencana(${items.indexOf(item)})"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit</button>
-                                <button class="btn-mini hapus" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="hapusRencana(${items.indexOf(item)})"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Hapus</button>
+                                <button class="btn-mini edit" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="editRencana(${originalIdx})"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit</button>
+                                <button class="btn-mini hapus" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;" onclick="hapusRencana(${originalIdx})"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Hapus</button>
                             </div>
                         </div>
-                    </div>`).join('')
-                    + (itemsKeluar.length > 5 ? `<button class="btn-load-more" onclick="expandRencanaList(this)">⬇ Tampilkan ${itemsKeluar.length - 5} lagi</button>` : '');
+                    </div>`;
+                }).join('')
+                + (itemsKeluar.length > 5 ? `<button class="btn-load-more" onclick="expandRencanaList(this)">⬇ Tampilkan ${itemsKeluar.length - 5} lagi</button>` : '');
             }
         }
 
@@ -3869,6 +4057,7 @@
             const isMasuk = tipe === 'pemasukan';
             const nama = document.getElementById('rencanaNama').value.trim();
             const nominal = parseInt(document.getElementById('rencanaNominal').value) || 0;
+            const periodeInput = parseInt(document.getElementById('rencanaPeriodeInput').value) || 1;
             const label = isMasuk ? 'pemasukan' : 'pengeluaran';
 
             if (!nama) {
@@ -3881,18 +4070,19 @@
             }
 
             if (!dataRencana[bulanRencana]) dataRencana[bulanRencana] = [];
-            dataRencana[bulanRencana].push({ nama, nominal, tipe });
+            dataRencana[bulanRencana].push({ nama, nominal, tipe, periode: periodeInput });
             simpanRencana();
             document.getElementById('rencanaNama').value = '';
             document.getElementById('rencanaNominal').value = '';
             renderRencana();
             if (navigator.vibrate) navigator.vibrate(50);
-            showPopupAuto(isMasuk ? '💵' : '💸', (isMasuk ? 'PEMASUKAN' : 'PENGELUARAN') + ' DITAMBAH!', `${nama} = Rp ${nominal.toLocaleString('id-ID')}`, '✅ OK');
+            showPopupAuto(isMasuk ? '💵' : '💸', (isMasuk ? 'PEMASUKAN' : 'PENGELUARAN') + ` P${periodeInput} DITAMBAH!`, `${nama} = Rp ${nominal.toLocaleString('id-ID')}`, '✅ OK');
         }
 
         function editRencana(i) {
             const items = getRencanaBulan();
             const item = items[i];
+            if (!item) return;
             const isMasuk = item.tipe === 'pemasukan';
             const label = isMasuk ? 'pemasukan' : 'pengeluaran';
             const namaBaru = prompt('Nama ' + label + ':', item.nama);
@@ -3904,16 +4094,22 @@
                 alert('Data tidak valid bos!');
                 return;
             }
-            items[i] = { nama: namaBaru.trim(), nominal, tipe: item.tipe };
+            const periodePilihan = prompt('Pilih Periode (1 untuk Tgl 1-20, 2 untuk Tgl 21-Akhir):', item.periode || 1);
+            if (periodePilihan === null) return;
+            const periodeFinal = (periodePilihan.trim() === '2') ? 2 : 1;
+
+            items[i] = { nama: namaBaru.trim(), nominal, tipe: item.tipe, periode: periodeFinal };
             dataRencana[bulanRencana] = items;
             simpanRencana();
             renderRencana();
-            showPopupAuto('✏️', (isMasuk ? 'PEMASUKAN' : 'PENGELUARAN') + ' DIUPDATE!', 'Perubahan tersimpan', '✅ OK');
+            showPopupAuto('✏️', (isMasuk ? 'PEMASUKAN' : 'PENGELUARAN') + ' DIUPDATE!', `Periode ${periodeFinal}: ${namaBaru.trim()}`, '✅ OK');
         }
 
         function hapusRencana(i) {
             const items = getRencanaBulan();
-            const isMasuk = items[i] && items[i].tipe === 'pemasukan';
+            const item = items[i];
+            if (!item) return;
+            const isMasuk = item.tipe === 'pemasukan';
             if (confirm('Hapus ' + (isMasuk ? 'pemasukan' : 'pengeluaran') + ' ini?')) {
                 items.splice(i, 1);
                 dataRencana[bulanRencana] = items;
