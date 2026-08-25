@@ -2535,19 +2535,34 @@
             return Array.from(allKeys).sort();
         }
 
+        function getGajiSuntikPemilik(bulan) {
+            let totalResiSuntik = 0;
+            if (dataSuntikHarian) {
+                Object.keys(dataSuntikHarian).forEach(tgl => {
+                    if (tgl.startsWith(bulan)) {
+                        totalResiSuntik += parseInt(dataSuntikHarian[tgl]) || 0;
+                    }
+                });
+            }
+            const t1 = settingSuntik && typeof settingSuntik.tarif1 === 'number' ? settingSuntik.tarif1 : 500;
+            return totalResiSuntik * t1;
+        }
+
         function updateAllBulananData() {
             const bulanKeys = Object.keys(dataBulanan);
             bulanKeys.forEach(bulan => {
                 const bonus = getBonus(bulan);
                 const denda = getDenda(bulan);
+                const suntikPemilik = getGajiSuntikPemilik(bulan);
                 const data = dataBulanan[bulan];
                 if (data) {
                     const totalResi = data.totalResi || (data.resi1 + data.resi2) || 0;
                     const totalGajiDasar = (data.resi1 + data.resi2) * tarif || 0;
-                    const gajiBersih = totalGajiDasar + bonus - denda;
+                    const gajiBersih = totalGajiDasar + bonus - denda + suntikPemilik;
                     dataBulanan[bulan].totalGaji = gajiBersih;
                     dataBulanan[bulan].bonus = bonus;
                     dataBulanan[bulan].denda = denda;
+                    dataBulanan[bulan].suntikPemilik = suntikPemilik;
                 }
             });
             localStorage.setItem('gajiSicepat', JSON.stringify(dataBulanan));
@@ -2851,7 +2866,8 @@
 
             const bonus = getBonus(bulanIni);
             const denda = getDenda(bulanIni);
-            const gajiBersih = totalGajiBulan + bonus - denda;
+            const suntikPemilik = getGajiSuntikPemilik(bulanIni);
+            const gajiBersih = totalGajiBulan + bonus - denda + suntikPemilik;
 
             document.getElementById('resi1').textContent = resi1.toLocaleString('id-ID');
             document.getElementById('resi2').textContent = resi2.toLocaleString('id-ID');
@@ -2866,7 +2882,7 @@
             const rataHarian = hariKerja > 0 ? Math.round(totalResi / hariKerja) : 0;
             document.getElementById('rataHarian').textContent = rataHarian;
 
-            if (totalResi > 0 || dataBulanan[bulanIni]) {
+            if (totalResi > 0 || dataBulanan[bulanIni] || suntikPemilik > 0) {
                 if (!dataBulanan[bulanIni]) {
                     dataBulanan[bulanIni] = { resi1: 0, resi2: 0, dibayarPeriode1: 0, dibayarTanggal5: 0, sisaPeriode1: 0, totalGaji: 0, totalResi: 0 };
                 }
@@ -2879,6 +2895,7 @@
                 dataBulanan[bulanIni].totalGaji = gajiBersih;
                 dataBulanan[bulanIni].bonus = bonus;
                 dataBulanan[bulanIni].denda = denda;
+                dataBulanan[bulanIni].suntikPemilik = suntikPemilik;
             }
             localStorage.setItem('gajiSicepat', JSON.stringify(dataBulanan));
             loadRiwayat();
@@ -3730,7 +3747,8 @@
             const totalResiBulanIni = getTotalResiBulan(bulanIni);
             const bonusBulanIni = getBonus(bulanIni);
             const dendaBulanIni = getDenda(bulanIni);
-            const gajiBulanIni = (totalResiBulanIni * tarif) + bonusBulanIni - dendaBulanIni;
+            const suntikPemilikBulanIni = getGajiSuntikPemilik(bulanIni);
+            const gajiBulanIni = (totalResiBulanIni * tarif) + bonusBulanIni - dendaBulanIni + suntikPemilikBulanIni;
 
             // Kumpulkan semua bulan yang pernah ada data
             const allBulanSet = new Set();
@@ -3769,7 +3787,8 @@
                     const r = getResiBulanLengkap(key);
                     const b = getBonus(key);
                     const d = getDenda(key);
-                    const g = (r * tarif) + b - d;
+                    const s = getGajiSuntikPemilik(key);
+                    const g = (r * tarif) + b - d + s;
                     sumResi += r;
                     sumGaji += g;
                     count++;
@@ -3794,7 +3813,7 @@
                 const hariIni = Math.max(1, now.getDate());
                 const totalHari = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
                 rataResi = Math.round((totalResiBulanIni / hariIni) * totalHari);
-                rataGaji = (rataResi * tarif) + bonusBulanIni - dendaBulanIni;
+                rataGaji = (rataResi * tarif) + bonusBulanIni - dendaBulanIni + suntikPemilikBulanIni;
                 count = 1;
                 basisText = 'estimasi laju bulan berjalan';
             }
@@ -4361,6 +4380,7 @@
             localStorage.setItem('settingSuntikResi', JSON.stringify(settingSuntik));
             updateLabelTarifSuntik();
             hitungTotalSuntik();
+            hitungTotal();
             tampilLogSuntikHarian();
 
             if (navigator.vibrate) navigator.vibrate(50);
@@ -4424,6 +4444,7 @@
             if (resiInput) resiInput.value = '';
 
             hitungTotalSuntik();
+            hitungTotal();
             tampilLogSuntikHarian();
 
             if (navigator.vibrate) navigator.vibrate(50);
@@ -4437,6 +4458,7 @@
                 dataSuntikHarian[tgl] = parseInt(n);
                 localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
                 hitungTotalSuntik();
+                hitungTotal();
                 tampilLogSuntikHarian();
                 showPopupAuto('✏️', 'SUNTIK RESI DIUPDATE!', `Tanggal ${tgl}: ${parseInt(n)} resi`, '✅ OK');
             }
@@ -4447,6 +4469,7 @@
                 dataSuntikHarian[tgl] = 0;
                 localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
                 hitungTotalSuntik();
+                hitungTotal();
                 tampilLogSuntikHarian();
                 showPopupAuto('🗑️', 'SUNTIK RESI DIHAPUS!', `Data tanggal ${tgl} dihapus`, '⚠️ DONE');
             }
