@@ -2548,6 +2548,22 @@
             return totalResiSuntik * t1;
         }
 
+        function getGajiSuntikPemilikPeriode(bulan, periode) {
+            let total = 0;
+            const t1 = settingSuntik && typeof settingSuntik.tarif1 === 'number' ? settingSuntik.tarif1 : 500;
+            if (dataSuntikHarian) {
+                Object.keys(dataSuntikHarian).forEach(tgl => {
+                    if (tgl.startsWith(bulan)) {
+                        const tglNum = new Date(tgl).getDate();
+                        const r = parseInt(dataSuntikHarian[tgl]) || 0;
+                        if (periode === 1 && tglNum >= 1 && tglNum <= 15) total += r;
+                        else if (periode === 2 && tglNum >= 16) total += r;
+                    }
+                });
+            }
+            return total * t1;
+        }
+
         function updateAllBulananData() {
             const bulanKeys = Object.keys(dataBulanan);
             bulanKeys.forEach(bulan => {
@@ -2856,8 +2872,12 @@
                     if (jumlah > 0) hariKerja++;
                 }
             });
-            const gajiPeriode1 = resi1 * tarif;
-            const gajiPeriode2 = resi2 * tarif;
+            const suntikPemilik1 = getGajiSuntikPemilikPeriode(bulanIni, 1);
+            const suntikPemilik2 = getGajiSuntikPemilikPeriode(bulanIni, 2);
+            const suntikPemilik = suntikPemilik1 + suntikPemilik2;
+
+            const gajiPeriode1 = (resi1 * tarif) + suntikPemilik1;
+            const gajiPeriode2 = (resi2 * tarif) + suntikPemilik2;
             const dibayarPeriode1 = gajiPeriode1 * 0.5;
             const sisaPeriode1 = gajiPeriode1 * 0.5;
             const dibayarTanggal5 = gajiPeriode2 + sisaPeriode1;
@@ -2866,13 +2886,12 @@
 
             const bonus = getBonus(bulanIni);
             const denda = getDenda(bulanIni);
-            const suntikPemilik = getGajiSuntikPemilik(bulanIni);
-            const gajiBersih = totalGajiBulan + bonus - denda + suntikPemilik;
+            const gajiBersih = totalGajiBulan + bonus - denda;
 
             document.getElementById('resi1').textContent = resi1.toLocaleString('id-ID');
             document.getElementById('resi2').textContent = resi2.toLocaleString('id-ID');
             document.getElementById('gaji1').textContent = dibayarPeriode1.toLocaleString('id-ID');
-            // TGL 16-akhir: full biasa (2500/resi)
+            // TGL 16-akhir: full biasa (2500/resi + suntik)
             document.getElementById('gaji2').textContent = gajiPeriode2.toLocaleString('id-ID');
             // Terima tgl 5: total periode 2 (full) + 50% sisa periode 1
             document.getElementById('terimaTgl5').textContent = dibayarTanggal5.toLocaleString('id-ID');
@@ -3091,13 +3110,15 @@
                     const o = new Date(bulan + '-01').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
                     const r = hitungStatistik(bulan);
                     const a = n.totalResi || (n.resi1 + n.resi2);
-                    const totalGaji = n.totalGaji || ((n.resi1 + n.resi2) * tarif);
+                    const sp1 = getGajiSuntikPemilikPeriode(bulan, 1);
+                    const sp2 = getGajiSuntikPemilikPeriode(bulan, 2);
+                    const totalGaji = n.totalGaji || (((n.resi1 + n.resi2) * tarif) + (n.bonus || getBonus(bulan)) - (n.denda || getDenda(bulan)) + sp1 + sp2);
                     const bonus = n.bonus || getBonus(bulan);
                     const denda = n.denda || getDenda(bulan);
 
-                    const gajiPeriode1 = (n.resi1 || 0) * tarif * 0.5;
-                    const gajiPeriode2 = (n.resi2 || 0) * tarif;
-                    const dibayarTanggal5 = gajiPeriode2 + ((n.resi1 || 0) * tarif * 0.5);
+                    const gajiPeriode1 = (((n.resi1 || 0) * tarif) + sp1) * 0.5;
+                    const gajiPeriode2 = ((n.resi2 || 0) * tarif) + sp2;
+                    const dibayarTanggal5 = gajiPeriode2 + ((((n.resi1 || 0) * tarif) + sp1) * 0.5);
 
                     const isOpen = index === 0 ? 'open' : '';
                     const isActive = index === 0 ? 'active' : '';
