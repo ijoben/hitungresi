@@ -2884,6 +2884,7 @@
             loadRiwayat();
             renderRencana();
             updatePillResiBulanIni();
+            updatePrediksiTarget();
         }
 
         function hitungStatistik(e) {
@@ -3709,103 +3710,161 @@
         }
 
         // ==================== PREDIKSI TARGET ====================
+        function getResiBulanLengkap(key) {
+            const rHarian = getTotalResiBulan(key);
+            const rManual = parseInt(dataBulananManual[key]) || 0;
+            let rBulanan = 0;
+            if (dataBulanan && dataBulanan[key]) {
+                rBulanan = dataBulanan[key].totalResi || ((dataBulanan[key].resi1 || 0) + (dataBulanan[key].resi2 || 0)) || 0;
+            }
+            let rTahunan = 0;
+            if (Array.isArray(dataTahunan)) {
+                const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const item = dataTahunan.find(x => x.key === key || (x.tahun && x.bulan && `${x.tahun}-${String(namaBulan.indexOf(x.bulan) + 1).padStart(2, '0')}` === key));
+                if (item && item.resi) rTahunan = parseInt(item.resi) || 0;
+            }
+            return Math.max(rHarian, rManual, rBulanan, rTahunan);
+        }
+
         function updatePrediksiTarget() {
             const bulanIni = getBulanTahun();
             const totalResiBulanIni = getTotalResiBulan(bulanIni);
+            const bonusBulanIni = getBonus(bulanIni);
             const dendaBulanIni = getDenda(bulanIni);
-            const gajiBulanIni = (totalResiBulanIni * tarif) - dendaBulanIni;
+            const gajiBulanIni = (totalResiBulanIni * tarif) + bonusBulanIni - dendaBulanIni;
 
-            const bulanKeys = Object.keys(dataBulananManual)
-                .filter(k => k < bulanIni)
+            // Kumpulkan semua bulan yang pernah ada data
+            const allBulanSet = new Set();
+            Object.keys(dataHarian).forEach(tgl => allBulanSet.add(tgl.substring(0, 7)));
+            Object.keys(dataBulananManual).forEach(k => allBulanSet.add(k));
+            Object.keys(dataBulanan).forEach(k => allBulanSet.add(k));
+            if (Array.isArray(dataTahunan)) {
+                const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                dataTahunan.forEach(item => {
+                    if (item.key) allBulanSet.add(item.key);
+                    else if (item.tahun && item.bulan) {
+                        const idx = namaBulan.indexOf(item.bulan);
+                        if (idx !== -1) allBulanSet.add(`${item.tahun}-${String(idx + 1).padStart(2, '0')}`);
+                    }
+                });
+            }
+
+            const pastMonths = Array.from(allBulanSet)
+                .filter(k => k < bulanIni && getResiBulanLengkap(k) > 0)
                 .sort();
-
-            const last3 = bulanKeys.slice(-3);
 
             const box = document.getElementById('prediksiTargetBox');
             const kosong = document.getElementById('prediksiTargetKosong');
 
-            if (last3.length < 2) {
-                box.style.display = 'none';
-                kosong.style.display = 'block';
-                // Sembunyikan celebration
-                document.getElementById('celebrationIcon').classList.remove('show');
-                document.getElementById('celebrationText').classList.remove('show');
-                return;
-            }
-
-            box.style.display = 'block';
-            kosong.style.display = 'none';
-
-            let totalResi = 0;
+            let rataResi = 0;
+            let rataGaji = 0;
             let count = 0;
-            let totalGaji = 0;
-            last3.forEach(key => {
-                const resi = dataBulananManual[key] || 0;
-                const denda = getDenda(key);
-                const gaji = (resi * tarif) - denda;
-                if (resi > 0) {
-                    totalResi += resi;
-                    totalGaji += gaji;
-                    count++;
-                }
-            });
+            let basisText = '';
+            let trendText = '➖ Stabil';
 
-            if (count === 0) {
-                box.style.display = 'none';
-                kosong.style.display = 'block';
-                document.getElementById('celebrationIcon').classList.remove('show');
-                document.getElementById('celebrationText').classList.remove('show');
+            if (pastMonths.length >= 1) {
+                const last3 = pastMonths.slice(-3);
+                let sumResi = 0;
+                let sumGaji = 0;
+                last3.forEach(key => {
+                    const r = getResiBulanLengkap(key);
+                    const b = getBonus(key);
+                    const d = getDenda(key);
+                    const g = (r * tarif) + b - d;
+                    sumResi += r;
+                    sumGaji += g;
+                    count++;
+                });
+
+                rataResi = Math.round(sumResi / count);
+                rataGaji = Math.round(sumGaji / count);
+                basisText = count === 1 ? 'berdasarkan 1 bulan terakhir' : `berdasarkan ${count} bulan terakhir`;
+
+                if (last3.length >= 2) {
+                    const b1 = getResiBulanLengkap(last3[last3.length - 2]);
+                    const b2 = getResiBulanLengkap(last3[last3.length - 1]);
+                    if (b2 > b1 && b1 > 0) {
+                        trendText = '📈 Naik ' + Math.round(((b2 - b1) / b1) * 100) + '%';
+                    } else if (b2 < b1 && b1 > 0) {
+                        trendText = '📉 Turun ' + Math.round(((b1 - b2) / b1) * 100) + '%';
+                    }
+                }
+            } else if (totalResiBulanIni > 0) {
+                // Estimasi laju bulan berjalan jika belum ada riwayat bulan lalu
+                const now = new Date();
+                const hariIni = Math.max(1, now.getDate());
+                const totalHari = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+                rataResi = Math.round((totalResiBulanIni / hariIni) * totalHari);
+                rataGaji = (rataResi * tarif) + bonusBulanIni - dendaBulanIni;
+                count = 1;
+                basisText = 'estimasi laju bulan berjalan';
+            }
+
+            if (rataResi <= 0) {
+                if (box) box.style.display = 'none';
+                if (kosong) kosong.style.display = 'block';
+                const celIcon = document.getElementById('celebrationIcon');
+                const celText = document.getElementById('celebrationText');
+                if (celIcon) celIcon.classList.remove('show');
+                if (celText) celText.classList.remove('show');
                 return;
             }
 
-            const rataResi = Math.round(totalResi / count);
-            const rataGaji = Math.round(totalGaji / count);
+            if (box) box.style.display = 'block';
+            if (kosong) kosong.style.display = 'none';
+
+            const labelSub = document.querySelector('.prediksi-target-box .label-sub');
+            if (labelSub) labelSub.textContent = basisText;
+
             const targetGaji = rataGaji;
             const persen = Math.min(100, Math.round((totalResiBulanIni / rataResi) * 100));
             const selisihGaji = targetGaji - gajiBulanIni;
 
-            document.getElementById('targetNominal').textContent = targetGaji.toLocaleString('id-ID');
-            document.getElementById('targetResi').textContent = rataResi.toLocaleString('id-ID');
+            const elTargetNominal = document.getElementById('targetNominal');
+            const elTargetResi = document.getElementById('targetResi');
+            const elProgressLabel = document.getElementById('progressLabel');
+            const elProgressPersen = document.getElementById('progressPersen');
+            const elProgressBar = document.getElementById('progressBarTarget');
+            const elCapaian = document.getElementById('capaianBulanIni');
+            const elSelisih = document.getElementById('selisihTarget');
 
-            document.getElementById('progressLabel').textContent = `${totalResiBulanIni} / ${rataResi} resi`;
-            document.getElementById('progressPersen').textContent = `${persen}%`;
-            document.getElementById('progressBarTarget').style.width = `${persen}%`;
+            if (elTargetNominal) elTargetNominal.textContent = targetGaji.toLocaleString('id-ID');
+            if (elTargetResi) elTargetResi.textContent = rataResi.toLocaleString('id-ID');
+            if (elProgressLabel) elProgressLabel.textContent = `${totalResiBulanIni.toLocaleString('id-ID')} / ${rataResi.toLocaleString('id-ID')} resi`;
+            if (elProgressPersen) elProgressPersen.textContent = `${persen}%`;
+            if (elProgressBar) elProgressBar.style.width = `${persen}%`;
+            if (elCapaian) elCapaian.textContent = `Rp ${gajiBulanIni.toLocaleString('id-ID')}`;
 
-            document.getElementById('capaianBulanIni').textContent = `Rp ${gajiBulanIni.toLocaleString('id-ID')}`;
+            if (elSelisih) {
+                const selisihText = selisihGaji >= 0 
+                    ? `+Rp ${selisihGaji.toLocaleString('id-ID')}` 
+                    : `-Rp ${Math.abs(selisihGaji).toLocaleString('id-ID')}`;
+                elSelisih.textContent = selisihText;
+                elSelisih.className = `info-value ${selisihGaji >= 0 ? 'success' : 'danger'}`;
+            }
 
-            const selisihText = selisihGaji >= 0 ? `+Rp ${selisihGaji.toLocaleString('id-ID')}` : `-Rp ${Math.abs(selisihGaji).toLocaleString('id-ID')}`;
-            document.getElementById('selisihTarget').textContent = selisihText;
-            document.getElementById('selisihTarget').className = `info-value ${selisihGaji >= 0 ? 'success' : 'danger'}`;
-
-            // CELEBRATION - muncul jika capaian >= 100% dan selisih positif
+            // CELEBRATION
             const celebrationIcon = document.getElementById('celebrationIcon');
             const celebrationText = document.getElementById('celebrationText');
             if (persen >= 100 && selisihGaji >= 0) {
-                celebrationIcon.classList.add('show');
-                celebrationText.classList.add('show');
+                if (celebrationIcon) celebrationIcon.classList.add('show');
+                if (celebrationText) celebrationText.classList.add('show');
             } else {
-                celebrationIcon.classList.remove('show');
-                celebrationText.classList.remove('show');
-            }
-
-            let trendText = '➖ Stabil';
-            if (last3.length >= 2) {
-                const b1 = dataBulananManual[last3[last3.length - 2]] || 0;
-                const b2 = dataBulananManual[last3[last3.length - 1]] || 0;
-                if (b2 > b1 && b1 > 0) {
-                    trendText = '📈 Naik ' + Math.round(((b2 - b1) / b1) * 100) + '%';
-                } else if (b2 < b1 && b1 > 0) {
-                    trendText = '📉 Turun ' + Math.round(((b1 - b2) / b1) * 100) + '%';
-                }
+                if (celebrationIcon) celebrationIcon.classList.remove('show');
+                if (celebrationText) celebrationText.classList.remove('show');
             }
 
             const bulanDepan = new Date();
             bulanDepan.setMonth(bulanDepan.getMonth() + 1);
             const namaBulanDepan = bulanDepan.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
 
-            document.getElementById('targetTrend').textContent = `📈 Trend: ${trendText}`;
-            document.getElementById('targetRata').textContent = `📊 Rata-rata 3 bulan: ${rataResi} resi`;
-            document.getElementById('targetBulan').textContent = `📅 Target: ${namaBulanDepan}`;
+            const elTrend = document.getElementById('targetTrend');
+            const elRata = document.getElementById('targetRata');
+            const elBulan = document.getElementById('targetBulan');
+
+            if (elTrend) elTrend.innerHTML = `<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Trend: ${trendText}`;
+            if (elRata) elRata.innerHTML = `<svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Rata-rata: ${rataResi.toLocaleString('id-ID')} resi`;
+            if (elBulan) elBulan.innerHTML = `<svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Target: ${namaBulanDepan}`;
         }
 
         // ==================== LOG BULANAN ====================
