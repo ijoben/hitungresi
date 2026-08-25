@@ -1644,6 +1644,11 @@
             margin-bottom: 8px;
         }
 
+        /* ===== FITUR SUNTIK RESI ===== */
+        #sub-input-suntik .total-resi {
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+        }
+
         /* PREMIUM SVG ICON UTILITIES */
         .svg-icon {
             display: inline-flex;
@@ -1688,165 +1693,225 @@
         <h2 id="judulHalaman">GAJI KURIR <span id="bulanIni"></span></h2>
 
         <div id="tab-input" class="tab-content active">
-            <div class="total-resi">
-                <div class="total-header">
-                    <span class="total-icon">
-                        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                    </span>
-                    <span class="total-label">TOTAL BULAN INI</span>
-                </div>
-                <div class="total-body">
-                    <div class="total-item">
-                        <span class="total-number" id="totalResi">0</span>
-                        <span class="total-unit">Resi</span>
-                    </div>
-                    <div class="total-divider"></div>
-                    <div class="total-item">
-                        <span class="total-unit">Rp</span>
-                        <span class="total-number" id="totalGaji">0</span>
-                    </div>
-                </div>
-
-                <div class="total-bottom">
-                    <div class="rekor-box">
-                        <svg class="svg-icon" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:2px"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg> Rekor: <span class="rekor-value" id="rekorResi">0</span> resi
-                        <span class="rekor-date" id="rekorTanggal">-</span>
-                    </div>
-                    <div class="rata-box">
-                        <svg class="svg-icon" viewBox="0 0 24 24" style="color:#10B981;margin-right:2px"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Rata-rata: <span id="rataHarian">0</span> resi/hari
-                    </div>
-                </div>
+            <div class="sub-tab-menu" style="margin-bottom:14px">
+                <button class="sub-tab-btn active" id="btnSubReguler" onclick="switchInputSubTab('reguler')">
+                    <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Gaji Reguler
+                </button>
+                <button class="sub-tab-btn" id="btnSubSuntik" onclick="switchInputSubTab('suntik')">
+                    <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right:4px;"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg> Suntik Resi
+                </button>
             </div>
 
-            <!-- GAJI LIST - COMPACT TANPA HIGHLIGHT -->
-            <div class="gaji-list">
-                <div class="gaji-item">
-                    <div class="gaji-left">
-                        <div class="gaji-icon merah">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <!-- SUB-TAB 1: GAJI REGULER -->
+            <div id="sub-input-reguler" class="sub-tab-content active">
+                <div class="total-resi">
+                    <div class="total-header">
+                        <span class="total-icon">
+                            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </span>
+                        <span class="total-label">TOTAL BULAN INI</span>
+                    </div>
+                    <div class="total-body">
+                        <div class="total-item">
+                            <span class="total-number" id="totalResi">0</span>
+                            <span class="total-unit">Resi</span>
                         </div>
-                        <div class="gaji-info">
-                            <span class="gaji-label">TGL 1-15</span>
-                            <span class="gaji-sub"><span id="resi1">0</span> resi</span>
+                        <div class="total-divider"></div>
+                        <div class="total-item">
+                            <span class="total-unit">Rp</span>
+                            <span class="total-number" id="totalGaji">0</span>
                         </div>
                     </div>
-                    <div class="gaji-right">
-                        <div class="gaji-nominal merah">Rp <span id="gaji1">0</span></div>
+
+                    <div class="total-bottom">
+                        <div class="rekor-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" style="color:#F59E0B;margin-right:2px"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg> Rekor: <span class="rekor-value" id="rekorResi">0</span> resi
+                            <span class="rekor-date" id="rekorTanggal">-</span>
+                        </div>
+                        <div class="rata-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" style="color:#10B981;margin-right:2px"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Rata-rata: <span id="rataHarian">0</span> resi/hari
+                        </div>
                     </div>
                 </div>
 
-                <div class="gaji-item">
-                    <div class="gaji-left">
-                        <div class="gaji-icon hijau">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <!-- GAJI LIST - COMPACT TANPA HIGHLIGHT -->
+                <div class="gaji-list">
+                    <div class="gaji-item">
+                        <div class="gaji-left">
+                            <div class="gaji-icon merah">
+                                <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </div>
+                            <div class="gaji-info">
+                                <span class="gaji-label">TGL 1-15</span>
+                                <span class="gaji-sub"><span id="resi1">0</span> resi</span>
+                            </div>
                         </div>
-                        <div class="gaji-info">
-                            <span class="gaji-label">TGL 16-AKHIR</span>
-                            <span class="gaji-sub"><span id="resi2">0</span> resi</span>
+                        <div class="gaji-right">
+                            <div class="gaji-nominal merah">Rp <span id="gaji1">0</span></div>
                         </div>
                     </div>
-                    <div class="gaji-right">
-                        <div class="gaji-nominal hijau">Rp <span id="gaji2">0</span></div>
+
+                    <div class="gaji-item">
+                        <div class="gaji-left">
+                            <div class="gaji-icon hijau">
+                                <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </div>
+                            <div class="gaji-info">
+                                <span class="gaji-label">TGL 16-AKHIR</span>
+                                <span class="gaji-sub"><span id="resi2">0</span> resi</span>
+                            </div>
+                        </div>
+                        <div class="gaji-right">
+                            <div class="gaji-nominal hijau">Rp <span id="gaji2">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="gaji-item">
+                        <div class="gaji-left">
+                            <div class="gaji-icon kuning">
+                                <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg>
+                            </div>
+                            <div class="gaji-info">
+                                <span class="gaji-label">TERIMA TGL 5</span>
+                                <span class="gaji-sub">Total · Sisa Tgl 1-15 + Tgl 16-Akhir</span>
+                            </div>
+                        </div>
+                        <div class="gaji-right">
+                            <div class="gaji-nominal kuning">Rp <span id="terimaTgl5">0</span></div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="gaji-item">
-                    <div class="gaji-left">
-                        <div class="gaji-icon kuning">
-                            <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M12 10v4M10 12h4"></path></svg>
+                <div class="input-tanggal">
+                    <label>
+                        <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right:4px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> INPUT RESI HARIAN
+                    </label>
+                    <div class="input-group">
+                        <div class="input-row">
+                            <div class="input-wrapper">
+                                <input type="text" id="inputTanggal" placeholder="2026-10-05" maxlength="10">
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="number" id="inputResi" min="1" placeholder="0 Resi" inputmode="numeric">
+                            </div>
+                            <button class="btn-bonus" onclick="openPopupBonusDenda()" title="Bonus & Denda">
+                                <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+                            </button>
                         </div>
-                        <div class="gaji-info">
-                            <span class="gaji-label">TERIMA TGL 5</span>
-                            <span class="gaji-sub">Total · Sisa Tgl 1-15 + Tgl 16-Akhir</span>
-                        </div>
-                    </div>
-                    <div class="gaji-right">
-                        <div class="gaji-nominal kuning">Rp <span id="terimaTgl5">0</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="input-tanggal">
-                <label>
-                    <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right:4px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> INPUT RESI HARIAN
-                </label>
-                <div class="input-group">
-                    <div class="input-row">
-                        <div class="input-wrapper">
-                            <input type="text" id="inputTanggal" placeholder="2026-10-05" maxlength="10">
-                        </div>
-                        <div class="input-wrapper">
-                            <input type="number" id="inputResi" min="1" placeholder="0 Resi" inputmode="numeric">
-                        </div>
-                        <button class="btn-bonus" onclick="openPopupBonusDenda()" title="Bonus & Denda">
-                            <svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+                        <button class="btn-simpan" onclick="simpanResi()">
+                            <span><svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></span> SIMPAN RESI
                         </button>
                     </div>
-                    <button class="btn-simpan" onclick="simpanResi()">
-                        <span><svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></span> SIMPAN RESI
-                    </button>
+                </div>
+
+                <div id="prediksiTargetContainer">
+                    <div class="prediksi-target-box" id="prediksiTargetBox">
+                        <!-- CELEBRATION ANIMATION -->
+                        <div class="celebration" id="celebrationIcon">
+                            <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24" style="color:#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </div>
+                        <div class="celebration-text" id="celebrationText">MELEWATI TARGET!</div>
+
+                        <div class="label">
+                            <span class="label-sub">berdasarkan 3 bulan terakhir</span>
+                        </div>
+
+                        <div class="target-judul">
+                            <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--primary)"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg> Prediksi Gaji Bulan Depan
+                        </div>
+                        <div class="target-besar">
+                            Rp <span id="targetNominal">0</span>
+                            <small>| <span id="targetResi">0</span> resi</small>
+                        </div>
+
+                        <div class="progress-section">
+                            <div class="progress-header">
+                                <span id="progressLabel">0 / 0 resi</span>
+                                <span id="progressPersen">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-bar" id="progressBarTarget"></div>
+                            </div>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <svg class="svg-icon" viewBox="0 0 24 24" style="color:#10B981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Capaian Bulan Ini
+                                </div>
+                                <div class="info-value" id="capaianBulanIni">Rp 0</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <svg class="svg-icon" viewBox="0 0 24 24" style="color:#3B82F6"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Selisih
+                                </div>
+                                <div class="info-value" id="selisihTarget">Rp 0</div>
+                            </div>
+                        </div>
+
+                        <div class="info-bawah">
+                            <span id="targetTrend"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Trend: -</span>
+                            <span id="targetRata"><svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Rata-rata 3 bulan: 0 resi</span>
+                            <span id="targetBulan"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Target: -</span>
+                        </div>
+                    </div>
+
+                    <div id="prediksiTargetKosong" class="prediksi-target-kosong" style="display:none;">
+                        <span class="icon-big">
+                            <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </span>
+                        Belum cukup data untuk prediksi<br>
+                        <span class="sub-info">Butuh minimal 2 bulan data di rekap tahunan</span>
+                    </div>
                 </div>
             </div>
 
-            <div id="prediksiTargetContainer">
-                <div class="prediksi-target-box" id="prediksiTargetBox">
-                    <!-- CELEBRATION ANIMATION -->
-                    <div class="celebration" id="celebrationIcon">
-                        <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24" style="color:#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <!-- SUB-TAB 2: SUNTIK RESI -->
+            <div id="sub-input-suntik" class="sub-tab-content">
+                <div class="total-resi" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);margin-bottom:12px;">
+                    <div class="total-header">
+                        <span class="total-icon">
+                            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" style="color:#93C5FD"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg>
+                        </span>
+                        <span class="total-label">TOTAL SUNTIK BULAN INI</span>
                     </div>
-                    <div class="celebration-text" id="celebrationText">MELEWATI TARGET!</div>
-
-                    <div class="label">
-                        <span class="label-sub">berdasarkan 3 bulan terakhir</span>
-                    </div>
-
-                    <div class="target-judul">
-                        <svg class="svg-icon" viewBox="0 0 24 24" style="color:var(--primary)"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg> Prediksi Gaji Bulan Depan
-                    </div>
-                    <div class="target-besar">
-                        Rp <span id="targetNominal">0</span>
-                        <small>| <span id="targetResi">0</span> resi</small>
-                    </div>
-
-                    <div class="progress-section">
-                        <div class="progress-header">
-                            <span id="progressLabel">0 / 0 resi</span>
-                            <span id="progressPersen">0%</span>
+                    <div class="total-body">
+                        <div class="total-item">
+                            <span class="total-number" id="totalSuntikResi">0</span>
+                            <span class="total-unit">Resi</span>
                         </div>
-                        <div class="progress-track">
-                            <div class="progress-bar" id="progressBarTarget"></div>
+                        <div class="total-divider"></div>
+                        <div class="total-item">
+                            <span class="total-unit">Rp</span>
+                            <span class="total-number" id="totalSuntikGaji">0</span>
                         </div>
                     </div>
-
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <div class="info-label">
-                                <svg class="svg-icon" viewBox="0 0 24 24" style="color:#10B981"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Capaian Bulan Ini
-                            </div>
-                            <div class="info-value" id="capaianBulanIni">Rp 0</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">
-                                <svg class="svg-icon" viewBox="0 0 24 24" style="color:#3B82F6"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Selisih
-                            </div>
-                            <div class="info-value" id="selisihTarget">Rp 0</div>
-                        </div>
-                    </div>
-
-                    <div class="info-bawah">
-                        <span id="targetTrend"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Trend: -</span>
-                        <span id="targetRata"><svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Rata-rata 3 bulan: 0 resi</span>
-                        <span id="targetBulan"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Target: -</span>
+                    <div class="total-bottom" style="display:flex;justify-content:space-between;padding:10px 0 0 0;font-size:11px;font-weight:800;border-top:1px solid rgba(255,255,255,0.18);margin-top:10px;flex-wrap:wrap;gap:6px;">
+                        <span style="color:#FDE68A;background:rgba(255,255,255,0.12);padding:4px 8px;border-radius:6px;">👑 Pemilik: Rp <span id="totalSuntikPemilik">0</span></span>
+                        <span style="color:#A7F3D0;background:rgba(255,255,255,0.12);padding:4px 8px;border-radius:6px;">🛵 Kurir 2: Rp <span id="totalSuntikKurir2">0</span></span>
                     </div>
                 </div>
 
-                <div id="prediksiTargetKosong" class="prediksi-target-kosong" style="display:none;">
-                    <span class="icon-big">
-                        <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                    </span>
-                    Belum cukup data untuk prediksi<br>
-                    <span class="sub-info">Butuh minimal 2 bulan data di rekap tahunan</span>
+                <div class="input-tanggal">
+                    <label>
+                        <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right:4px;color:#2563EB"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg> INPUT SUNTIK RESI HARIAN
+                    </label>
+                    <div class="input-group">
+                        <div class="input-row">
+                            <div class="input-wrapper">
+                                <input type="text" id="inputSuntikTanggal" placeholder="2026-10-05" maxlength="10">
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="number" id="inputSuntikResi" min="1" placeholder="0 Resi" inputmode="numeric">
+                            </div>
+                        </div>
+                        <button class="btn-simpan" style="background:linear-gradient(135deg,#2563EB,#1D4ED8)" onclick="simpanResiSuntik()">
+                            <span><svg class="svg-icon svg-icon-md" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></span> SIMPAN SUNTIK RESI
+                        </button>
+                    </div>
                 </div>
+
+                <div class="log-harian" id="logSuntikHarian" style="margin-top:16px"></div>
             </div>
         </div>
 
@@ -1890,6 +1955,29 @@
                         <span class="slider"></span>
                     </label>
                 </div>
+            </div>
+
+            <div class="setting-box" style="border-color:#3B82F6">
+                <h5><svg class="svg-icon" viewBox="0 0 24 24" style="color:#3B82F6;margin-right:4px;"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg> PENGATURAN SUNTIK RESI</h5>
+                <div class="setting-row">
+                    <span class="setting-label">👑 Kurir 1 (Pemilik)</span>
+                    <div class="setting-control" style="gap:4px">
+                        <span style="font-size:12px;font-weight:800;color:var(--text2)">Rp</span>
+                        <input type="number" class="input-admin" id="settingTarifKurir1" value="500" min="0" step="50" style="width:95px;text-align:right;padding:7px 8px;font-size:13px;" oninput="updateSettingSuntikSummary()">
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">🛵 Kurir 2</span>
+                    <div class="setting-control" style="gap:4px">
+                        <span style="font-size:12px;font-weight:800;color:var(--text2)">Rp</span>
+                        <input type="number" class="input-admin" id="settingTarifKurir2" value="2000" min="0" step="50" style="width:95px;text-align:right;padding:7px 8px;font-size:13px;" oninput="updateSettingSuntikSummary()">
+                    </div>
+                </div>
+                <div class="setting-row" style="background:rgba(59,130,246,0.08);border-radius:10px;padding:8px 10px;margin-bottom:10px;border-bottom:none">
+                    <span class="setting-label" style="color:#2563EB">Total Tarif / Resi</span>
+                    <span id="settingTarifTotal" style="font-size:13px;font-weight:900;color:#2563EB">Rp 2.500 / resi</span>
+                </div>
+                <button class="btn-setting" style="width:100%;background:#3B82F6" onclick="simpanSettingSuntik()">💾 Simpan Tarif</button>
             </div>
 
             <div class="backup-container">
@@ -2218,8 +2306,20 @@
         let bulanLalu = getBulanTahun();
         let deferredPrompt;
         let logLimit = 10;
+        let logSuntikLimit = 10;
 
         let dataBonusDenda = JSON.parse(localStorage.getItem('dataBonusDenda') || '{}');
+        let settingSuntik = JSON.parse(localStorage.getItem('settingSuntikResi') || '{"tarif1":500,"tarif2":2000}');
+        let dataSuntikHarian = JSON.parse(localStorage.getItem('gajiSicepatSuntikHarian') || '{}');
+        let dataSuntik = JSON.parse(localStorage.getItem('dataSuntikResi') || '[]');
+        if (Array.isArray(dataSuntik) && dataSuntik.length > 0 && Object.keys(dataSuntikHarian).length === 0) {
+            dataSuntik.forEach(item => {
+                if (item.tanggal && item.resi) {
+                    dataSuntikHarian[item.tanggal] = (dataSuntikHarian[item.tanggal] || 0) + item.resi;
+                }
+            });
+            localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
+        }
 
         function getSvgIcon(iconName) {
             const map = {
@@ -2551,6 +2651,7 @@
             cekBadgeReminder();
             updatePrediksiTarget();
             tampilRekor();
+            initSuntikResi();
 
             setTimeout(() => {
                 if (document.getElementById('tab-statistik').classList.contains('active')) {
@@ -2782,6 +2883,7 @@
             localStorage.setItem('gajiSicepat', JSON.stringify(dataBulanan));
             loadRiwayat();
             renderRencana();
+            updatePillResiBulanIni();
         }
 
         function hitungStatistik(e) {
@@ -3183,7 +3285,7 @@
         function cekBackupReminder() {
             const e = new Date, t = e.getDate(), bulanIni = getBulanTahun(), keyBackup = `autoBackup_${bulanIni}_${t}`;
             if ((t === 15 || t === 30) && !localStorage.getItem(keyBackup)) {
-                const data = { dataHarian, dataBulanan, dataRekor, dataTahunan, dataBulananManual, dataBonusDenda, dataRencana: dataRencana, tanggalBackup: new Date().toISOString(), versi: '4.3' };
+                const data = { dataHarian, dataBulanan, dataRekor, dataTahunan, dataBulananManual, dataBonusDenda, dataRencana: dataRencana, settingSuntik: settingSuntik, dataSuntik: dataSuntik, tanggalBackup: new Date().toISOString(), versi: '4.4' };
                 const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
                 a.href = url;
                 a.download = `AUTO-backup-gaji-${getTanggalHariIni()}.json`;
@@ -3203,7 +3305,7 @@
         }
 
         function exportBackup() {
-            const e = { dataHarian, dataBulanan, dataRekor, dataTahunan, dataBulananManual, dataBonusDenda, dataRencana: dataRencana, tanggalBackup: new Date().toISOString(), versi: '4.3' }, t = new Blob([JSON.stringify(e, null, 2)], { type: 'application/json' }), n = URL.createObjectURL(t), o = document.createElement('a');
+            const e = { dataHarian, dataBulanan, dataRekor, dataTahunan, dataBulananManual, dataBonusDenda, dataRencana: dataRencana, settingSuntik: settingSuntik, dataSuntikHarian: dataSuntikHarian, tanggalBackup: new Date().toISOString(), versi: '4.5' }, t = new Blob([JSON.stringify(e, null, 2)], { type: 'application/json' }), n = URL.createObjectURL(t), o = document.createElement('a');
             o.href = n;
             o.download = `backup-gaji-sicepat-${getTanggalHariIni()}.json`;
             o.click();
@@ -3212,7 +3314,7 @@
         }
 
         function showBackupFallback() {
-            const fallbackData = { dataHarian, dataBulanan, dataRekor, dataTahunan, dataBulananManual, dataBonusDenda };
+            const fallbackData = { dataHarian, dataBulanan, dataRekor, dataTahunan, dataBulananManual, dataBonusDenda, settingSuntik, dataSuntikHarian };
             const textToCopy = JSON.stringify(fallbackData, null, 2);
             navigator.clipboard.writeText(textToCopy).then(() => {
                 showPopupAuto('📋', 'TEKS BACKUP DISALIN!', 'Sudah di papan klip', '✅ OK')
@@ -3236,6 +3338,13 @@
                         dataBulananManual = t.dataBulananManual || {};
                         dataBonusDenda = t.dataBonusDenda || {};
                         dataRencana = t.dataRencana || {};
+                        settingSuntik = t.settingSuntik || { tarif1: 500, tarif2: 2000 };
+                        dataSuntikHarian = t.dataSuntikHarian || {};
+                        if (Object.keys(dataSuntikHarian).length === 0 && Array.isArray(t.dataSuntik)) {
+                            t.dataSuntik.forEach(item => {
+                                if (item.tanggal && item.resi) dataSuntikHarian[item.tanggal] = (dataSuntikHarian[item.tanggal] || 0) + item.resi;
+                            });
+                        }
                         localStorage.setItem('gajiSicepatHarian', JSON.stringify(dataHarian));
                         localStorage.setItem('gajiSicepat', JSON.stringify(dataBulanan));
                         localStorage.setItem('gajiSicepatRekor', JSON.stringify(dataRekor));
@@ -3243,6 +3352,8 @@
                         localStorage.setItem('dataBulananManual', JSON.stringify(dataBulananManual));
                         localStorage.setItem('dataBonusDenda', JSON.stringify(dataBonusDenda));
                         localStorage.setItem('gajiSicepatRencana', JSON.stringify(dataRencana));
+                        localStorage.setItem('settingSuntikResi', JSON.stringify(settingSuntik));
+                        localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
                         updateAllBulananData();
                         showPopupAuto('🔄', 'RESTORE BERHASIL!', 'Halaman bakal reload', '✅ DONE');
                         setTimeout(() => location.reload(), 1500);
@@ -4117,6 +4228,223 @@
                 renderRencana();
                 showPopupAuto('🗑️', (isMasuk ? 'PEMASUKAN' : 'PENGELUARAN') + ' DIHAPUS!', 'Sudah terhapus', '⚠️ DONE');
             }
+        }
+
+        // ==================== FITUR SUNTIK RESI ====================
+        function initSuntikResi() {
+            if (!settingSuntik || typeof settingSuntik.tarif1 !== 'number') {
+                settingSuntik = { tarif1: 500, tarif2: 2000 };
+            }
+            const elTarif1 = document.getElementById('settingTarifKurir1');
+            const elTarif2 = document.getElementById('settingTarifKurir2');
+            if (elTarif1) elTarif1.value = settingSuntik.tarif1;
+            if (elTarif2) elTarif2.value = settingSuntik.tarif2;
+
+            const tglInput = document.getElementById('inputSuntikTanggal');
+            if (tglInput && !tglInput.value) tglInput.value = getTanggalHariIni();
+
+            updateSettingSuntikSummary();
+            updateLabelTarifSuntik();
+            hitungTotalSuntik();
+            tampilLogSuntikHarian();
+        }
+
+        function switchInputSubTab(sub) {
+            const isReguler = sub === 'reguler';
+            const btnReg = document.getElementById('btnSubReguler');
+            const btnSunt = document.getElementById('btnSubSuntik');
+            const subReg = document.getElementById('sub-input-reguler');
+            const subSunt = document.getElementById('sub-input-suntik');
+
+            if (btnReg) btnReg.classList.toggle('active', isReguler);
+            if (btnSunt) btnSunt.classList.toggle('active', !isReguler);
+            if (subReg) subReg.classList.toggle('active', isReguler);
+            if (subSunt) subSunt.classList.toggle('active', !isReguler);
+
+            if (!isReguler) {
+                const tglInput = document.getElementById('inputSuntikTanggal');
+                if (tglInput && !tglInput.value) tglInput.value = getTanggalHariIni();
+                hitungTotalSuntik();
+                tampilLogSuntikHarian();
+            }
+        }
+
+        function updateLabelTarifSuntik() {
+            const t1 = settingSuntik.tarif1 !== undefined ? settingSuntik.tarif1 : 500;
+            const t2 = settingSuntik.tarif2 !== undefined ? settingSuntik.tarif2 : 2000;
+            const elRate1 = document.getElementById('suntikRateInfo1');
+            const elRate2 = document.getElementById('suntikRateInfo2');
+            if (elRate1) elRate1.textContent = t1.toLocaleString('id-ID');
+            if (elRate2) elRate2.textContent = t2.toLocaleString('id-ID');
+        }
+
+        function updateSettingSuntikSummary() {
+            const el1 = document.getElementById('settingTarifKurir1');
+            const el2 = document.getElementById('settingTarifKurir2');
+            const t1 = el1 ? (parseInt(el1.value) || 0) : 500;
+            const t2 = el2 ? (parseInt(el2.value) || 0) : 2000;
+            const total = t1 + t2;
+            const elTotal = document.getElementById('settingTarifTotal');
+            if (elTotal) {
+                elTotal.textContent = `Rp ${total.toLocaleString('id-ID')} / resi`;
+            }
+        }
+
+        function simpanSettingSuntik() {
+            const t1 = parseInt(document.getElementById('settingTarifKurir1').value);
+            const t2 = parseInt(document.getElementById('settingTarifKurir2').value);
+
+            if (isNaN(t1) || t1 < 0 || isNaN(t2) || t2 < 0) {
+                alert('Nominal tarif tidak valid bos! Minimal Rp 0');
+                return;
+            }
+
+            settingSuntik = { tarif1: t1, tarif2: t2 };
+            localStorage.setItem('settingSuntikResi', JSON.stringify(settingSuntik));
+            updateLabelTarifSuntik();
+            hitungTotalSuntik();
+            tampilLogSuntikHarian();
+
+            if (navigator.vibrate) navigator.vibrate(50);
+            showPopupAuto('⚙️', 'PENGATURAN TERSIMPAN!', `Kurir 1: Rp ${t1.toLocaleString('id-ID')} | Kurir 2: Rp ${t2.toLocaleString('id-ID')}`, '💾 SETTING OK');
+        }
+
+        function hitungTotalSuntik() {
+            let totalResi = 0;
+            const bulanIni = getBulanTahun();
+            Object.keys(dataSuntikHarian).forEach(tgl => {
+                if (tgl.startsWith(bulanIni)) {
+                    totalResi += parseInt(dataSuntikHarian[tgl]) || 0;
+                }
+            });
+
+            const t1 = settingSuntik.tarif1 !== undefined ? settingSuntik.tarif1 : 500;
+            const t2 = settingSuntik.tarif2 !== undefined ? settingSuntik.tarif2 : 2000;
+            const totalTarif = t1 + t2;
+
+            const totalGaji = totalResi * totalTarif;
+            const totalPemilik = totalResi * t1;
+            const totalKurir2 = totalResi * t2;
+
+            const elResi = document.getElementById('totalSuntikResi');
+            const elGaji = document.getElementById('totalSuntikGaji');
+            const elPemilik = document.getElementById('totalSuntikPemilik');
+            const elKurir2 = document.getElementById('totalSuntikKurir2');
+
+            if (elResi) elResi.textContent = totalResi.toLocaleString('id-ID');
+            if (elGaji) elGaji.textContent = totalGaji.toLocaleString('id-ID');
+            if (elPemilik) elPemilik.textContent = totalPemilik.toLocaleString('id-ID');
+            if (elKurir2) elKurir2.textContent = totalKurir2.toLocaleString('id-ID');
+        }
+
+        function autoIsiNolSuntik() {
+            const e = new Date, t = e.getFullYear(), n = e.getMonth() + 1, o = e.getDate();
+            for (let e = 1; e <= o; e++) {
+                const o = `${t}-${String(n).padStart(2, '0')}-${String(e).padStart(2, '0')}`;
+                if (dataSuntikHarian[o] === undefined) dataSuntikHarian[o] = 0;
+            }
+            localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
+        }
+
+        function simpanResiSuntik() {
+            const tglInput = document.getElementById('inputSuntikTanggal');
+            const resiInput = document.getElementById('inputSuntikResi');
+            const tgl = (tglInput ? tglInput.value.trim() : '') || getTanggalHariIni();
+            const resi = parseInt(resiInput ? resiInput.value : 0) || 0;
+
+            if (!tgl.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                alert('Format tanggal salah bos! Gunakan YYYY-MM-DD (contoh: 2026-10-05)');
+                return;
+            }
+            if (resi <= 0) {
+                alert('Jumlah resi harus lebih dari 0 bos!');
+                return;
+            }
+
+            dataSuntikHarian[tgl] = resi;
+            localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
+            if (resiInput) resiInput.value = '';
+
+            hitungTotalSuntik();
+            tampilLogSuntikHarian();
+
+            if (navigator.vibrate) navigator.vibrate(50);
+            showPopupAuto('💉', 'SUNTIK RESI TERSIMPAN!', `${resi} resi pada ${tgl}`, '✅ TERSIMPAN');
+        }
+
+        function editTanggalSuntik(tgl) {
+            const t = dataSuntikHarian[tgl] || 0;
+            const n = prompt(`Edit suntik resi tanggal ${tgl}:`, t);
+            if (n !== null && !isNaN(n) && parseInt(n) >= 0) {
+                dataSuntikHarian[tgl] = parseInt(n);
+                localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
+                hitungTotalSuntik();
+                tampilLogSuntikHarian();
+                showPopupAuto('✏️', 'SUNTIK RESI DIUPDATE!', `Tanggal ${tgl}: ${parseInt(n)} resi`, '✅ OK');
+            }
+        }
+
+        function hapusTanggalSuntik(tgl) {
+            if (confirm(`Hapus data suntik resi tanggal ${tgl}?`)) {
+                dataSuntikHarian[tgl] = 0;
+                localStorage.setItem('gajiSicepatSuntikHarian', JSON.stringify(dataSuntikHarian));
+                hitungTotalSuntik();
+                tampilLogSuntikHarian();
+                showPopupAuto('🗑️', 'SUNTIK RESI DIHAPUS!', `Data tanggal ${tgl} dihapus`, '⚠️ DONE');
+            }
+        }
+
+        function tampilLogSuntikHarian() {
+            autoIsiNolSuntik();
+            const e = document.getElementById('logSuntikHarian'), t = getBulanTahun();
+            if (!e) return;
+            let n = '<h5><svg class="svg-icon" viewBox="0 0 24 24" style="color:#2563EB;margin-right:4px;"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg> LOG SUNTIK RESI BULAN INI</h5>';
+            const o = Object.keys(dataSuntikHarian).filter(e => e.startsWith(t)).sort().reverse();
+
+            const t1 = settingSuntik.tarif1 !== undefined ? settingSuntik.tarif1 : 500;
+            const t2 = settingSuntik.tarif2 !== undefined ? settingSuntik.tarif2 : 2000;
+            const totalTarif = t1 + t2;
+
+            if (o.length > 0) {
+                const displayed = o.slice(0, logSuntikLimit);
+                displayed.forEach(tgl => {
+                    const r = dataSuntikHarian[tgl] || 0;
+                    const a = new Date(tgl).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', weekday: 'short' });
+                    const i = r === 0 ? 'kosong' : '';
+                    const pem = (r * t1).toLocaleString('id-ID');
+                    const k2 = (r * t2).toLocaleString('id-ID');
+                    n += `<div class="log-item ${i}">
+                        <div class="log-info">
+                            <div class="log-tgl">${a}</div>
+                            <div class="log-resi">
+                                <strong>${r} resi</strong> = Rp ${(r * totalTarif).toLocaleString('id-ID')}
+                                <div style="font-size:9px;color:var(--text2);margin-top:2px">👑 Pemilik: Rp ${pem} | 🛵 Kurir 2: Rp ${k2}</div>
+                            </div>
+                        </div>
+                        <div class="log-btn">
+                            <button class="btn-edit" onclick="editTanggalSuntik('${tgl}')">Edit</button>
+                            ${r > 0 ? `<button class="btn-hapus-log" onclick="hapusTanggalSuntik('${tgl}')">X</button>` : ''}
+                        </div>
+                    </div>`;
+                });
+
+                if (o.length > logSuntikLimit) {
+                    n += `<button class="btn-load-more" onclick="loadMoreLogSuntik()">Tampilkan Lebih Banyak</button>`;
+                }
+            } else {
+                n += '<div style="text-align:center;color:#999;padding:20px;">Belum ada input suntik resi bulan ini</div>';
+            }
+            e.innerHTML = n;
+        }
+
+        function loadMoreLogSuntik() {
+            logSuntikLimit += 10;
+            tampilLogSuntikHarian();
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>
