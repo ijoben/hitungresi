@@ -1067,7 +1067,7 @@
         .bulan-accordion-header .bulan-arrow { font-size: 11px; transition: .3s; color: var(--text2); margin-left: 8px; }
         .bulan-accordion-header.active .bulan-arrow { transform: rotate(180deg); }
         .bulan-accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); padding: 0 14px; }
-        .bulan-accordion-body.open { max-height: 2000px; padding: 10px 14px 14px 14px; }
+        .bulan-accordion-body.open { max-height: 5000px; padding: 10px 14px 14px 14px; }
 
         .prediksi-target-box {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -1647,6 +1647,88 @@
         /* ===== FITUR SUNTIK RESI ===== */
         #sub-input-suntik .total-resi {
             box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+        }
+        .suntik-month-card {
+            background: var(--box);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .suntik-stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .suntik-stat-item {
+            background: var(--surface);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .suntik-stat-item .stat-label {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .suntik-stat-item .stat-val {
+            font-size: 13px;
+            font-weight: 900;
+            color: #2563EB;
+        }
+        .suntik-share-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .suntik-share-badge {
+            flex: 1;
+            min-width: 120px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .suntik-share-pemilik {
+            background: rgba(245, 158, 11, 0.12);
+            color: #D97706;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        body.dark .suntik-share-pemilik {
+            background: rgba(245, 158, 11, 0.18);
+            color: #FBBF24;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+        .suntik-share-kurir2 {
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        body.dark .suntik-share-kurir2 {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34D399;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+        .suntik-periode-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--surface);
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 6px;
+            font-size: 10px;
         }
 
         /* PREMIUM SVG ICON UTILITIES */
@@ -3006,12 +3088,15 @@
             const body = header.nextElementSibling;
             const isOpen = body.classList.contains('open');
 
-            document.querySelectorAll('.bulan-accordion-body').forEach(b => {
-                if (b !== body) {
-                    b.classList.remove('open');
-                    b.previousElementSibling.classList.remove('active');
-                }
-            });
+            const container = header.closest('.log-harian') || header.closest('.rencana-box') || header.parentElement;
+            if (container) {
+                container.querySelectorAll('.bulan-accordion-body').forEach(b => {
+                    if (b !== body) {
+                        b.classList.remove('open');
+                        b.previousElementSibling.classList.remove('active');
+                    }
+                });
+            }
 
             if (isOpen) {
                 body.classList.remove('open');
@@ -4517,7 +4602,7 @@
                     const k2 = (r * t2).toLocaleString('id-ID');
                     n += `<div class="log-item ${i}">
                         <div class="log-info">
-                            <div class="log-tgl">${a}</div>
+                            <div class="log-tgl" style="color:#2563EB;">${a}</div>
                             <div class="log-resi">
                                 <strong>${r} resi</strong> = Rp ${(r * totalTarif).toLocaleString('id-ID')}
                                 <div style="font-size:9px;color:var(--text2);margin-top:2px">👑 Pemilik: Rp ${pem} | 🛵 Kurir 2: Rp ${k2}</div>
@@ -4536,6 +4621,132 @@
             } else {
                 n += '<div style="text-align:center;color:#999;padding:20px;">Belum ada input suntik resi bulan ini</div>';
             }
+
+            // ==================== LOG BULAN SEBELUMNYA (SUNTIK RESI) ====================
+            n += '<div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">';
+            n += '<h5><svg class="svg-icon" viewBox="0 0 24 24" style="color:#2563EB;margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> BULAN SEBELUMNYA (SUNTIK RESI)</h5>';
+
+            const bulanKeysSuntik = Object.keys(dataSuntikHarian)
+                .map(tgl => tgl.substring(0, 7))
+                .filter((v, i, a) => a.indexOf(v) === i && v !== t)
+                .sort()
+                .reverse();
+
+            if (bulanKeysSuntik.length > 0) {
+                bulanKeysSuntik.forEach(bulan => {
+                    const tgls = Object.keys(dataSuntikHarian).filter(k => k.startsWith(bulan)).sort();
+                    const totalResiBulan = tgls.reduce((sum, tgl) => sum + (parseInt(dataSuntikHarian[tgl]) || 0), 0);
+                    const namaBulan = new Date(bulan + '-01').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+                    
+                    const totalGajiBulan = totalResiBulan * totalTarif;
+                    const totalPemilikBulan = totalResiBulan * t1;
+                    const totalKurir2Bulan = totalResiBulan * t2;
+                    
+                    const hariAdaSuntik = tgls.filter(k => (parseInt(dataSuntikHarian[k]) || 0) > 0).length;
+                    const maxSuntik = tgls.length > 0 ? Math.max(...tgls.map(k => parseInt(dataSuntikHarian[k]) || 0)) : 0;
+                    const rata2 = hariAdaSuntik > 0 ? Math.round(totalResiBulan / hariAdaSuntik) : 0;
+
+                    // Periode 1 (1-15) & Periode 2 (16-akhir)
+                    const tglsP1 = tgls.filter(k => parseInt(k.split('-')[2]) <= 15);
+                    const resiP1 = tglsP1.reduce((sum, t) => sum + (parseInt(dataSuntikHarian[t]) || 0), 0);
+                    const pemP1 = resiP1 * t1;
+                    const k2P1 = resiP1 * t2;
+
+                    const tglsP2 = tgls.filter(k => parseInt(k.split('-')[2]) > 15);
+                    const resiP2 = tglsP2.reduce((sum, t) => sum + (parseInt(dataSuntikHarian[t]) || 0), 0);
+                    const pemP2 = resiP2 * t1;
+                    const k2P2 = resiP2 * t2;
+
+                    n += `<div class="bulan-accordion">
+                        <div class="bulan-accordion-header" onclick="toggleBulanLog(this)">
+                            <span class="bulan-nama">📅 ${namaBulan}</span>
+                            <span style="display:flex;align-items:center;gap:8px;">
+                                <span class="bulan-total" style="color:#2563EB;">${totalResiBulan.toLocaleString('id-ID')} resi</span>
+                                <span style="font-size:10px;font-weight:700;color:var(--text2);">Rp ${totalGajiBulan.toLocaleString('id-ID')}</span>
+                                <span class="bulan-arrow">▼</span>
+                            </span>
+                        </div>
+                        <div class="bulan-accordion-body">
+                            <!-- DETAIL SUMMARY BOX -->
+                            <div class="suntik-month-card">
+                                <div class="suntik-stat-grid">
+                                    <div class="suntik-stat-item">
+                                        <div class="stat-label">Total Resi Suntik</div>
+                                        <div class="stat-val">${totalResiBulan.toLocaleString('id-ID')} <span style="font-size:10px;font-weight:600;">resi</span></div>
+                                    </div>
+                                    <div class="suntik-stat-item">
+                                        <div class="stat-label">Total Nilai Suntik</div>
+                                        <div class="stat-val" style="color:var(--text);">Rp ${totalGajiBulan.toLocaleString('id-ID')}</div>
+                                    </div>
+                                </div>
+
+                                <div class="suntik-share-row">
+                                    <div class="suntik-share-badge suntik-share-pemilik">
+                                        <span>👑 Bagian Pemilik (Rp ${t1.toLocaleString('id-ID')}/resi)</span>
+                                        <strong>Rp ${totalPemilikBulan.toLocaleString('id-ID')}</strong>
+                                    </div>
+                                    <div class="suntik-share-badge suntik-share-kurir2">
+                                        <span>🛵 Bagian Kurir 2 (Rp ${t2.toLocaleString('id-ID')}/resi)</span>
+                                        <strong>Rp ${totalKurir2Bulan.toLocaleString('id-ID')}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="suntik-periode-grid">
+                                    <div>
+                                        <div style="font-weight:800;color:var(--text);margin-bottom:2px;display:flex;align-items:center;gap:3px;">
+                                            <span style="color:#2563EB;">●</span> Tgl 1-15: <strong>${resiP1} resi</strong>
+                                        </div>
+                                        <div style="font-size:9px;color:var(--text2);">👑 Rp ${pemP1.toLocaleString('id-ID')} · 🛵 Rp ${k2P1.toLocaleString('id-ID')}</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight:800;color:var(--text);margin-bottom:2px;display:flex;align-items:center;gap:3px;">
+                                            <span style="color:#2563EB;">●</span> Tgl 16-Akhir: <strong>${resiP2} resi</strong>
+                                        </div>
+                                        <div style="font-size:9px;color:var(--text2);">👑 Rp ${pemP2.toLocaleString('id-ID')} · 🛵 Rp ${k2P2.toLocaleString('id-ID')}</div>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text2);padding:2px 4px 0 4px;border-top:1px dashed var(--border);margin-top:6px;padding-top:6px;">
+                                    <span>⚡ Hari Ada Input: <strong>${hariAdaSuntik} hari</strong></span>
+                                    <span>📊 Rata-rata: <strong>${rata2} resi/hari</strong></span>
+                                    <span>🏆 Tertinggi: <strong>${maxSuntik} resi</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- RINCIAN HARIAN -->
+                            <div style="font-size:10px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin:10px 0 6px 2px;display:flex;align-items:center;gap:4px;">
+                                <svg class="svg-icon svg-icon-xs" viewBox="0 0 24 24" style="color:#2563EB;"><path d="M14 2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                Rincian Harian (${tgls.length} Hari):
+                            </div>`;
+
+                    tgls.slice().reverse().forEach(tgl => {
+                        const r = dataSuntikHarian[tgl] || 0;
+                        const a = new Date(tgl).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', weekday: 'short' });
+                        const i = r === 0 ? 'kosong' : '';
+                        const pem = (r * t1).toLocaleString('id-ID');
+                        const k2 = (r * t2).toLocaleString('id-ID');
+                        n += `<div class="log-item ${i}">
+                            <div class="log-info">
+                                <div class="log-tgl" style="color:#2563EB;">${a}</div>
+                                <div class="log-resi">
+                                    <strong>${r} resi</strong> = Rp ${(r * totalTarif).toLocaleString('id-ID')}
+                                    <div style="font-size:9px;color:var(--text2);margin-top:2px">👑 Pemilik: Rp ${pem} | 🛵 Kurir 2: Rp ${k2}</div>
+                                </div>
+                            </div>
+                            <div class="log-btn">
+                                <button class="btn-edit" onclick="editTanggalSuntik('${tgl}')">Edit</button>
+                                ${r > 0 ? `<button class="btn-hapus-log" onclick="hapusTanggalSuntik('${tgl}')">X</button>` : ''}
+                            </div>
+                        </div>`;
+                    });
+
+                    n += `</div></div>`;
+                });
+            } else {
+                n += '<div style="text-align:center;color:var(--text2);padding:14px;font-size:12px;background:var(--surface);border-radius:12px;border:1px dashed var(--border);margin-top:8px;">Belum ada data suntik resi bulan sebelumnya</div>';
+            }
+
+            n += '</div>';
             e.innerHTML = n;
         }
 
