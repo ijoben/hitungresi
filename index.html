@@ -2028,6 +2028,17 @@
         body.tema-blackclover .btn-periode-pill.active, body.tema-blackclover .sub-tab-btn.active { background: linear-gradient(135deg, #E3C565, #8A6D1F); color: #171204; border-radius: 999px; }
         body.tema-blackclover .btn-bulan-nav, body.tema-blackclover .btn-manual-kecil, body.tema-blackclover .btn-load-more { border-color: rgba(201,162,39,0.7); color: #E3C565; border-radius: 999px; }
 
+        /* Tombol lain ikut tema (mengalahkan warna inline lama) */
+        body.tema-akatsuki .btn-setting, body.tema-akatsuki .btn-backup, body.tema-akatsuki .btn-rencana-tambah, body.tema-akatsuki .btn-edit, body.tema-akatsuki .btn-mini.edit { background: linear-gradient(135deg, #E11D2E, #8F1220) !important; color: #FFFFFF; border-radius: 6px 14px 6px 14px; }
+        body.tema-doomsday .btn-setting, body.tema-doomsday .btn-backup, body.tema-doomsday .btn-rencana-tambah, body.tema-doomsday .btn-edit, body.tema-doomsday .btn-mini.edit { background: linear-gradient(135deg, #22C55E, #14532D) !important; color: #FFFFFF; border: 1px solid rgba(201,162,39,0.6); border-radius: 6px; }
+        body.tema-blackclover .btn-setting, body.tema-blackclover .btn-backup, body.tema-blackclover .btn-rencana-tambah, body.tema-blackclover .btn-edit, body.tema-blackclover .btn-mini.edit { background: linear-gradient(135deg, #E3C565, #8A6D1F) !important; color: #171204; border-radius: 999px; }
+        body.tema-akatsuki .setting-box { border-color: rgba(225,29,46,0.55) !important; }
+        body.tema-doomsday .setting-box { border-color: rgba(201,162,39,0.55) !important; }
+        body.tema-blackclover .setting-box { border-color: rgba(201,162,39,0.65) !important; }
+        body.tema-akatsuki .prediksi-target-kosong { background: linear-gradient(135deg, rgba(58,8,16,0.9), rgba(10,10,14,0.94)); border: 1px dashed rgba(225,29,46,0.65); border-radius: 8px 28px 8px 28px; color: #F3D9DC; }
+        body.tema-doomsday .prediksi-target-kosong { background: linear-gradient(150deg, rgba(20,83,45,0.9), rgba(6,24,15,0.95)); border: 1px dashed rgba(201,162,39,0.65); border-radius: 6px; color: #D9EADF; }
+        body.tema-blackclover .prediksi-target-kosong { background: linear-gradient(140deg, rgba(46,38,16,0.9), rgba(12,11,8,0.95)); border: 1px dashed rgba(201,162,39,0.75); border-radius: 28px; color: #EFE3BC; }
+
         .svg-icon-xs { width: 12px; height: 12px; }
         .svg-icon-sm { width: 15px; height: 15px; }
         .svg-icon-md { width: 20px; height: 20px; }
@@ -4423,10 +4434,10 @@
 
         // ==================== SUB-TAB BULANAN / TAHUNAN ====================
         function switchSubTab(sub) {
-            document.querySelectorAll('.sub-tab-btn').forEach(b => {
+            document.querySelectorAll('.sub-tab-btn[data-sub="bulanan"], .sub-tab-btn[data-sub="tahunan"]').forEach(b => {
                 b.classList.toggle('active', b.getAttribute('data-sub') === sub);
             });
-            document.querySelectorAll('.sub-tab-content').forEach(c => {
+            document.querySelectorAll('#sub-bulanan, #sub-tahunan').forEach(c => {
                 c.classList.toggle('active', c.id === 'sub-' + sub);
             });
             if (sub === 'tahunan') {
