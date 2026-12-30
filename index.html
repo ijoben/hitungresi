@@ -1810,7 +1810,7 @@
         }
 
         body.tema-akatsuki::before, body.tema-blackclover::before {
-            content: ''; position: fixed; inset: 0; z-index: 0;
+            content: ''; position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 430px); z-index: 0;
             pointer-events: none; background-size: cover; background-position: center 15%;
         }
         body.tema-akatsuki::before {
