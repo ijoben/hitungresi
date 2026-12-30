@@ -1749,6 +1749,66 @@
             flex-shrink: 0;
             transition: transform 0.2s ease, stroke 0.2s ease;
         }
+        /* ===== PILIHAN TEMA (Setting) ===== */
+        .tema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+        .tema-btn {
+            display: flex; align-items: center; gap: 8px; text-align: left;
+            padding: 9px 10px; border-radius: 12px; cursor: pointer;
+            border: 1.5px solid var(--border); background: var(--bg);
+            color: var(--text); font-family: inherit; transition: all 0.2s ease;
+        }
+        .tema-btn:active { transform: scale(0.97); }
+        .tema-btn.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+        .tema-swatch { width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+        .tema-btn .tema-nama { font-size: 11px; font-weight: 800; line-height: 1.25; }
+        .tema-btn .tema-cek { margin-left: auto; font-size: 12px; font-weight: 900; color: var(--primary); visibility: hidden; }
+        .tema-btn.active .tema-cek { visibility: visible; }
+        .swatch-bawaan { background: linear-gradient(135deg, #ED1C24, #c9181f); }
+        .swatch-akatsuki { background: radial-gradient(circle at 35% 40%, #E11D2E 0 7px, transparent 8px), radial-gradient(circle at 68% 62%, #E11D2E 0 6px, transparent 7px), #0B0B10; }
+        .swatch-doomsday { background: repeating-linear-gradient(135deg, rgba(212,175,55,0.35) 0 3px, transparent 3px 9px), linear-gradient(135deg, #14532D, #07130C); }
+        .swatch-blackclover { background: radial-gradient(circle at 50% 38%, #D4AF37 0 5px, transparent 6px), radial-gradient(circle at 36% 58%, #D4AF37 0 5px, transparent 6px), radial-gradient(circle at 64% 58%, #D4AF37 0 5px, transparent 6px), #0A0A0A; }
+
+        body.tema-akatsuki {
+            --primary: #E11D2E; --primary-dark: #8F1220; --primary-light: rgba(225, 29, 46, 0.14);
+            --bg: #0B0B10; --surface: #17171F; --box: #17171F;
+            --text: #F8FAFC; --text2: #A1A1AA; --border: #34343F;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(225,29,46,0.20) 0 36px, transparent 37px),
+                radial-gradient(circle at 88% 30%, rgba(225,29,46,0.16) 0 28px, transparent 29px),
+                radial-gradient(circle at 22% 72%, rgba(225,29,46,0.14) 0 30px, transparent 31px),
+                radial-gradient(circle at 82% 88%, rgba(225,29,46,0.18) 0 40px, transparent 41px);
+            background-attachment: fixed;
+        }
+        body.tema-doomsday {
+            --primary: #22C55E; --primary-dark: #14532D; --primary-light: rgba(34, 197, 94, 0.14);
+            --bg: #07130C; --surface: #0F2418; --box: #0F2418;
+            --text: #ECFDF5; --text2: #9DB8A6; --border: #2C4A36;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+            background-image:
+                repeating-linear-gradient(135deg, rgba(212,175,55,0.055) 0 3px, transparent 3px 14px),
+                radial-gradient(circle at 85% 10%, rgba(34,197,94,0.20) 0 90px, transparent 91px),
+                radial-gradient(circle at 8% 92%, rgba(212,175,55,0.12) 0 70px, transparent 71px);
+            background-attachment: fixed;
+        }
+        body.tema-blackclover {
+            --primary: #C9A227; --primary-dark: #8A6D1F; --primary-light: rgba(201, 162, 39, 0.16);
+            --bg: #0A0A0A; --surface: #171712; --box: #171712;
+            --text: #FAF7ED; --text2: #B8B2A0; --border: #38331F;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+            background-image:
+                radial-gradient(circle at 16% 18%, rgba(212,175,55,0.16) 0 16px, transparent 17px),
+                radial-gradient(circle at 84% 42%, rgba(212,175,55,0.12) 0 22px, transparent 23px),
+                radial-gradient(circle at 28% 84%, rgba(212,175,55,0.14) 0 18px, transparent 19px),
+                radial-gradient(circle at 76% 92%, rgba(212,175,55,0.10) 0 14px, transparent 15px);
+            background-attachment: fixed;
+        }
+        body.tema-akatsuki .tab-menu, body.tema-doomsday .tab-menu, body.tema-blackclover .tab-menu {
+            background: rgba(14, 14, 18, 0.94);
+            border-color: var(--border);
+            box-shadow: 0 20px 42px -8px rgba(0, 0, 0, 0.6);
+        }
+
         .svg-icon-xs { width: 12px; height: 12px; }
         .svg-icon-sm { width: 15px; height: 15px; }
         .svg-icon-md { width: 20px; height: 20px; }
@@ -2011,6 +2071,31 @@
                         <button class="btn-setting btn-reset" onclick="resetWarna()">Reset</button>
                     </div>
                 </div>
+                <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px">
+                    <span class="setting-label">Pilihan Tema</span>
+                    <div class="tema-grid">
+                        <button class="tema-btn" data-tema="bawaan" onclick="pilihTema('bawaan')">
+                            <span class="tema-swatch swatch-bawaan"></span>
+                            <span class="tema-nama">Bawaan</span>
+                            <span class="tema-cek">✓</span>
+                        </button>
+                        <button class="tema-btn" data-tema="akatsuki" onclick="pilihTema('akatsuki')">
+                            <span class="tema-swatch swatch-akatsuki"></span>
+                            <span class="tema-nama">Naruto Akatsuki</span>
+                            <span class="tema-cek">✓</span>
+                        </button>
+                        <button class="tema-btn" data-tema="doomsday" onclick="pilihTema('doomsday')">
+                            <span class="tema-swatch swatch-doomsday"></span>
+                            <span class="tema-nama">Avengers Doomsday</span>
+                            <span class="tema-cek">✓</span>
+                        </button>
+                        <button class="tema-btn" data-tema="blackclover" onclick="pilihTema('blackclover')">
+                            <span class="tema-swatch swatch-blackclover"></span>
+                            <span class="tema-nama">Black Clover</span>
+                            <span class="tema-cek">✓</span>
+                        </button>
+                    </div>
+                </div>
                 <div class="setting-row">
                     <span class="setting-label">Background Custom</span>
                     <div class="setting-control">
@@ -2041,6 +2126,13 @@
 
             <div class="setting-box" style="border-color:#3B82F6">
                 <h5><svg class="svg-icon" viewBox="0 0 24 24" style="color:#3B82F6;margin-right:4px;"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg> PENGATURAN SUNTIK RESI</h5>
+                <div class="setting-row">
+                    <span class="setting-label">Tampilkan Suntik Resi</span>
+                    <label class="switch">
+                        <input type="checkbox" id="checkSuntik" onchange="toggleSuntikResi()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
                 <div class="setting-row">
                     <span class="setting-label">👑 Kurir 1 (Pemilik)</span>
                     <div class="setting-control" style="gap:4px">
@@ -2382,6 +2474,8 @@
         let reminderAktif = localStorage.getItem('reminderAktif') === 'true';
         let darkMode = localStorage.getItem('darkMode') === 'true';
         let warnaCustom = localStorage.getItem('warnaCustom') || '#ED1C24';
+        let temaPilihan = localStorage.getItem('temaPilihan') || 'bawaan';
+        let tampilSuntik = localStorage.getItem('tampilSuntikResi') === 'true';
         let bgCustom = localStorage.getItem('bgCustom') || '';
         let bgOpacity = localStorage.getItem('bgOpacity') || '40';
         let chartInstance = null;
@@ -2704,6 +2798,8 @@
             document.documentElement.style.setProperty('--bg-opacity', bgOpacity / 100);
             if (bgCustom) document.getElementById('bgTransparanRow').style.display = 'flex';
             terapkanWarnaCustom();
+            terapkanTema();
+            terapkanTampilSuntik();
             terapkanBackground();
             document.getElementById('inputTanggal').value = getTanggalHariIni();
             document.getElementById('bulanIni').textContent = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }).toUpperCase();
@@ -3130,6 +3226,7 @@
             const data=tanggal.map(t=>Number(dataHarian[t])||0);
 
             const ctx = canvas.getContext('2d'), textColor = darkMode ? '#e0e0e0' : '#666', gridColor = darkMode ? '#404040' : '#e0e0e0';
+            const warnaGrafik = TEMA_WARNA[temaPilihan] || warnaCustom;
 
             if (chartInstance) {
                 chartInstance.destroy();
@@ -3143,14 +3240,14 @@
                     datasets: [{
                         label: 'Resi Harian',
                         data: data,
-                        borderColor: warnaCustom,
-                        backgroundColor: warnaCustom + '33',
+                        borderColor: warnaGrafik,
+                        backgroundColor: warnaGrafik + '33',
                         tension: 0.3,
                         fill: true,
                         pointRadius: 4,
                         pointHoverRadius: 6,
-                        pointBackgroundColor: data.map(v => v > 0 ? warnaCustom : '#ccc'),
-                        pointBorderColor: data.map(v => v > 0 ? warnaCustom : '#999'),
+                        pointBackgroundColor: data.map(v => v > 0 ? warnaGrafik : '#ccc'),
+                        pointBorderColor: data.map(v => v > 0 ? warnaGrafik : '#999'),
                         borderWidth: 2
                     }]
                 },
@@ -3329,6 +3426,39 @@
             terapkanWarnaCustom()
         }
 
+        // ==================== PILIHAN TEMA ====================
+        const TEMA_WARNA = { akatsuki: '#E11D2E', doomsday: '#22C55E', blackclover: '#C9A227' };
+
+        function pilihTema(tema) {
+            temaPilihan = TEMA_WARNA[tema] ? tema : 'bawaan';
+            localStorage.setItem('temaPilihan', temaPilihan);
+            terapkanTema();
+        }
+
+        function terapkanTema() {
+            document.body.classList.remove('tema-akatsuki', 'tema-doomsday', 'tema-blackclover');
+            if (TEMA_WARNA[temaPilihan]) document.body.classList.add('tema-' + temaPilihan);
+            document.querySelectorAll('.tema-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-tema') === temaPilihan);
+            });
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', TEMA_WARNA[temaPilihan] || warnaCustom);
+            if (chartInstance) updateGrafik();
+        }
+
+        // ==================== TAMPIL/SEMBUNYI SUNTIK RESI ====================
+        function toggleSuntikResi() {
+            tampilSuntik = document.getElementById('checkSuntik').checked;
+            localStorage.setItem('tampilSuntikResi', tampilSuntik);
+            terapkanTampilSuntik();
+        }
+
+        function terapkanTampilSuntik() {
+            const btn = document.getElementById('btnSubSuntik');
+            if (btn) btn.style.display = tampilSuntik ? '' : 'none';
+            const cek = document.getElementById('checkSuntik');
+            if (cek) cek.checked = tampilSuntik;
+            if (!tampilSuntik) switchInputSubTab('reguler');
+        }
         // ==================== BACKGROUND ====================
         function uploadBackground(e) {
             const file = e.target.files[0];
@@ -4433,6 +4563,7 @@
         }
 
         function switchInputSubTab(sub) {
+            if (sub === 'suntik' && !tampilSuntik) sub = 'reguler';
             const isReguler = sub === 'reguler';
             const btnReg = document.getElementById('btnSubReguler');
             const btnSunt = document.getElementById('btnSubSuntik');
