@@ -2352,10 +2352,6 @@
                         <span class="slider"></span>
                     </label>
                 </div>
-            </div>
-
-            <div class="setting-box" style="border-color:#3B82F6">
-                <h5><svg class="svg-icon" viewBox="0 0 24 24" style="color:#3B82F6;margin-right:4px;"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path><path d="m9 11 4 4"></path><path d="m5 19 2-2"></path><path d="m2 22 3-3"></path></svg> PENGATURAN SUNTIK RESI</h5>
                 <div class="setting-row">
                     <span class="setting-label">Tampilkan Suntik Resi</span>
                     <label class="switch">
@@ -2363,6 +2359,7 @@
                         <span class="slider"></span>
                     </label>
                 </div>
+                <div id="detailSuntikSetting" style="display:none">
                 <div class="setting-row">
                     <span class="setting-label">👑 Kurir 1 (Pemilik)</span>
                     <div class="setting-control" style="gap:4px">
@@ -2382,6 +2379,7 @@
                     <span id="settingTarifTotal" style="font-size:13px;font-weight:900;color:#2563EB">Rp 2.500 / resi</span>
                 </div>
                 <button class="btn-setting" style="width:100%;background:#3B82F6" onclick="simpanSettingSuntik()">💾 Simpan Tarif</button>
+                </div>
             </div>
 
             <div class="backup-container">
@@ -3688,6 +3686,8 @@
             if (btn) btn.style.display = tampilSuntik ? '' : 'none';
             const cek = document.getElementById('checkSuntik');
             if (cek) cek.checked = tampilSuntik;
+            const detail = document.getElementById('detailSuntikSetting');
+            if (detail) detail.style.display = tampilSuntik ? '' : 'none';
             if (!tampilSuntik) switchInputSubTab('reguler');
         }
         // ==================== BACKGROUND ====================
